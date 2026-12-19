@@ -1,0 +1,61 @@
+# /etc/systemd/system/paper-trading-engine.service
+# RECONCILED. Installed generation (paths, user, PT_HOME, venv, hardening, staging)
+# + the new tree's scheduling (one process per session, exits at confirm, on-failure).
+# INSTALLED on this box at /etc/systemd/system/paper-trading-engine.service and enabled.
+# Engine timer active, next fire Mon 2026-12-14 07:00 America/New_York. Installed 2026-12-13.
+[Unit]
+Description=Paper-trading engine: one process per session, SIP stream, 190 names, two accounts
+Documentation=file:/opt/paper-trading/docs/MONDAY-ENGINE.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TZ=America/New_York
+# Cores 4 and 5: one Python process (the SIP stream and the entry watch are threads of it). The
+# five-year replay's shards run on 2 and 3 and its compounded pass on 7; the pre-open and the watchdog
+# are on 6. A replay and a session can then share the box without sharing a core (SPEC v15 §0.F CORES).
+# llama-server and the owner's other apps keep 0 and 1.
+CPUAffinity=4-5
+# Credentials staged from /etc/paper-trading (root 0600) into tmpfs, then symlinked into PT_HOME.
+ExecStartPre=+/usr/local/bin/pt-stage-creds
+ExecStartPre=/usr/local/bin/pt-preflight
+ExecStart=/usr/local/bin/pt-engine-run
+# CHANGED from the installed Restart=always: the session process now ends at confirm,
+# so a clean exit is success and must not be restarted.
+Restart=on-failure
+RestartSec=5
+# 75 = another instance holds the lock, 78 = configuration: do not retry either
+RestartPreventExitStatus=75 78
+KillMode=mixed
+TimeoutStopSec=30
+StandardOutput=append:/var/log/paper-trading/engine/engine.out.log
+StandardError=append:/var/log/paper-trading/engine/engine.err.log
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/opt/paper-trading /var/lib/paper-trading /var/log/paper-trading
+
+[Install]
+# EA-17: no [Install] target on purpose. The engine is started by its timer at 07:00 ET, and a unit
+# that is ALSO WantedBy=multi-user.target is started at boot as well - which is exactly what happened on
+# the box: a reboot ran the session at the wrong time instead of at its scheduled instant. The box's
+# installed copy already has this block disabled; the tree must not be the thing that re-arms it.
+# An operator who wants it enabled runs `systemctl enable paper-trading-engine.timer`, which is the
+# timer, not this service.
+# WantedBy=multi-user.target

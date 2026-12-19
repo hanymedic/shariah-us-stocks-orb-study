@@ -1,0 +1,12 @@
+# /etc/systemd/system/paper-trading-preopen.timer
+[Unit]
+Description=Pre-open at 09:20 ET on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri 09:20:00 America/New_York
+AccuracySec=5s
+Persistent=false
+Unit=paper-trading-preopen.service
+
+[Install]
+WantedBy=timers.target

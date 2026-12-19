@@ -1,0 +1,17 @@
+# /etc/systemd/system/paper-trading-backup.service
+[Unit]
+Description=Paper-trading chain backup: head, record count and last hash per file
+
+[Service]
+Type=oneshot
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+ExecStart=/bin/sh /opt/paper-trading/monday/deploy/head_backup.sh /var/lib/paper-trading/current
+StandardOutput=append:/var/log/paper-trading/engine/backup.log
+StandardError=append:/var/log/paper-trading/engine/backup.log
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/paper-trading /var/lib/paper-trading /var/log/paper-trading

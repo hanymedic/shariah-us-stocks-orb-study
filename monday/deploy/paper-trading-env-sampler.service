@@ -1,0 +1,12 @@
+# /etc/systemd/system/paper-trading-env-sampler.service
+[Unit]
+Description=Paper-trading environment sampler: load, steal, memory, runnable, llama-server, engine affinity
+
+[Service]
+Type=oneshot
+User=papertrade
+Group=papertrade
+Environment=STATE_DIR=/var/lib/paper-trading
+Environment=LOG_DIR=/var/log/paper-trading
+ExecStart=/usr/local/bin/pt-env-sample
+Nice=10

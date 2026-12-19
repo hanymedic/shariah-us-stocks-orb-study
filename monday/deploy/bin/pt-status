@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# One screen: units, lock, heartbeat, credentials, affinity, pull progress, environment.
+set -uo pipefail
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+STATE_DIR="${STATE_DIR:-/var/lib/paper-trading}"
+LOG_DIR="${LOG_DIR:-/var/log/paper-trading}"
+HIST="${PT_HISTORY:-/var/lib/paper-trading/history}"
+
+hr() { printf -- '---- %s\n' "$*"; }
+
+hr "units"
+for u in engine watchdog preopen close confirm backup pull outer-watchdog env-sampler; do
+  printf '%-16s %-10s %s\n' "$u" "$(systemctl is-active paper-trading-$u.service 2>/dev/null || true)" \
+    "$(systemctl is-enabled paper-trading-$u.service 2>/dev/null || true)"
+done
+hr "timers"
+systemctl list-timers 'paper-trading-*' --all --no-pager --no-legend 2>/dev/null | head -10
+
+hr "single-instance lock"
+if command -v fuser >/dev/null 2>&1 && fuser "$STATE_DIR/engine.lock" >/dev/null 2>&1; then
+  echo "held by pid $(fuser "$STATE_DIR/engine.lock" 2>/dev/null)"
+else
+  echo "free"
+fi
+
+hr "heartbeat"
+if [[ -f "$PT_HOME/heartbeat.json" ]]; then
+  echo "age $(( $(date +%s) - $(stat -c %Y "$PT_HOME/heartbeat.json") ))s"
+  jq -c '.' "$PT_HOME/heartbeat.json" 2>/dev/null | head -c 400; echo
+else
+  echo "no heartbeat.json"
+fi
+
+hr "engine affinity (as started)"
+pid=$(systemctl show -p MainPID --value paper-trading-engine.service 2>/dev/null || echo 0)
+if [[ "$pid" =~ ^[0-9]+$ ]] && (( pid > 0 )); then
+  awk '/Cpus_allowed_list/{print "cpus_allowed_list: "$2}' "/proc/$pid/status" 2>/dev/null
+fi
+tail -3 "$LOG_DIR/engine/startup.log" 2>/dev/null
+
+hr "credentials"
+for f in creds_a.json creds_b.json creds_data.json; do
+  if [[ -e /etc/paper-trading/$f ]]; then
+    printf '%s  %s\n' "$(stat -c '%a %U:%G' /etc/paper-trading/$f)" "$f"
+    grep -q PLACEHOLDER "/etc/paper-trading/$f" && echo "   state: PLACEHOLDER"
+  else
+    echo "missing $f"
+  fi
+done
+ls -l "$PT_HOME"/creds_*.json 2>/dev/null | sed 's/^/  /'
+
+hr "pull progress"
+if [[ -f "$HIST/state.tsv" ]]; then
+  awk -F'\t' '{c[$2]++} END {for (k in c) printf "%s=%d ", k, c[k]; print ""}' "$HIST/state.tsv"
+  tail -3 "$HIST/state.tsv"
+  du -sh "$HIST/bars" 2>/dev/null
+else
+  echo "not started"
+fi
+
+hr "watchdogs"
+tail -2 "$LOG_DIR/watchdog/outer-watchdog.log" 2>/dev/null
+tail -2 "$PT_HOME/log/watchdog.jsonl" 2>/dev/null | cut -c1-200
+[[ -f "$STATE_DIR/watchdog/ALERT_ACTIVE" ]] && { echo "ACTIVE ALERT:"; cat "$STATE_DIR/watchdog/ALERT_ACTIVE"; }
+
+hr "environment (last sample)"
+tail -1 "$LOG_DIR"/env/host-*.jsonl 2>/dev/null | cut -c1-400
+
+hr "disk / memory"
+df -h / | tail -1; free -h | head -2

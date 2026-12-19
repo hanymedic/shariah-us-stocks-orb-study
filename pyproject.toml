@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-trading-orb"
+version = "0.2.0"
+description = "Paper-trading engine: Friday's recorded session and the Monday engine (SIP, 190 names, two accounts, five books)"
+# The VPS is Ubuntu 22.04, whose stock interpreter is 3.10. The engine and the Monday tree run on
+# 3.10 and are tested there; 3.11 is not required, and declaring it would have hidden a real bug.
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "openpyxl>=3.1"]
+
+[tool.setuptools]
+packages = ["monday"]

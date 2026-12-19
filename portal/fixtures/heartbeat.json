@@ -1,0 +1,15 @@
+{
+ "pid": 4412,
+ "at": "2026-12-14 10:15:03 ET",
+ "at_utc": "2026-12-14T15:15:03+00:00",
+ "minute": "10:15",
+ "feed": "sip",
+ "market": "OPEN",
+ "feed_age_sec": 0.4,
+ "chain_ok": true,
+ "chain_head": "9c1f7b0a4e2d8f31",
+ "records": 4021,
+ "restarts": 0,
+ "lock": "held",
+ "connection_drops": 0
+}

@@ -1,0 +1,7 @@
+runner_exit_pct_from_entry,account_A_gross_usd,account_B_gross_usd,B_minus_A_usd,condition
+-0.65,260.0,65.0,-195.0,"Target 1.30% already hit; hypothetical runner exit, before costs"
+0.0,260.0,130.0,-130.0,"Target 1.30% already hit; hypothetical runner exit, before costs"
+0.5,260.0,180.0,-80.0,"Target 1.30% already hit; hypothetical runner exit, before costs"
+1.3,260.0,260.0,0.0,"Target 1.30% already hit; hypothetical runner exit, before costs"
+2.0,260.0,330.0,70.0,"Target 1.30% already hit; hypothetical runner exit, before costs"
+3.0,260.0,430.0,170.0,"Target 1.30% already hit; hypothetical runner exit, before costs"

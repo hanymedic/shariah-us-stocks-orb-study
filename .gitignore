@@ -1,0 +1,21 @@
+# credentials and runtime files never go to git
+creds.json
+*.key
+.env
+engine.lock
+*.tmp
+vol_base.json
+portal_blotter.json
+out/
+engine/log/
+engine/state.json
+engine/portal_live.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+# on the box, beside the served tree: the engine's venv and the deploy's record (docs/BOX-INVENTORY.md §16)
+/.venv/
+/DEPLOYED

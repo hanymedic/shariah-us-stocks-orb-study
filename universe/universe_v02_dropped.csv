@@ -1,0 +1,22 @@
+ticker,bucket,bucket_meaning,workbook_result,adtv_usd_20d,rank_if_added_to_the_pool,in_the_pool
+MSFT,Only in this file,"in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",Only in this file,13182370873,6,yes (official fill)
+GOOGL,Only in this file,"in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",Only in this file,10502092866,8,yes (official fill)
+ORCL,Only in this file,"in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",Only in this file,3218670802,14,no
+IBM,Only in this file,"in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",Only in this file,1497222190,36,no
+V,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,2703413831,18,no
+MA,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,1783860682,28,no
+KO,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,1957726635,28,no
+CVX,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,1664520960,31,no
+CAT,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,1903237571,28,no
+AMGN,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,1266881346,37,no
+SBUX,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,805587596,64,no
+INTC,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,6225723774,11,no
+INTU,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,1054290260,47,no
+SPGI,Only in the owner's file,"in the third-party AAOIFI screen, not in the SPUS-held screen",Only in the owner's file,617666493,82,no
+AMZN,Neither passes,in neither screen,Neither passes,10980052415,7,yes (official fill)
+META,Neither passes,in neither screen,Neither passes,9125217605,10,yes (official fill)
+COST,Neither passes,in neither screen,Neither passes,2764809920,17,no
+WMT,Neither passes,in neither screen,Neither passes,3013251518,16,no
+PLTR,Neither passes,in neither screen,Neither passes,3328488298,14,no
+HON,Neither passes,in neither screen,Neither passes,617744480,82,no
+NFLX,Neither passes,in neither screen,Neither passes,2213653297,22,no

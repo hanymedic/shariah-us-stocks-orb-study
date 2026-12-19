@@ -1,0 +1,12 @@
+# /etc/systemd/system/paper-trading-outer-watchdog.timer
+[Unit]
+Description=Outer watchdog every minute (alerts after two minutes of silence)
+
+[Timer]
+OnBootSec=120s
+OnUnitActiveSec=60s
+AccuracySec=1s
+Unit=paper-trading-outer-watchdog.service
+
+[Install]
+WantedBy=timers.target

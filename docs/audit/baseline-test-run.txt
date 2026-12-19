@@ -1,0 +1,33 @@
+E       AttributeError: module 'builder' has no attribute 'check_membership'
+
+tests/test_universe.py:101: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_bars_pagination.py::test_every_symbol_gets_every_bar_past_the_page_limit
+FAILED tests/test_bars_pagination.py::test_hundred_symbols_full_day - assert ...
+FAILED tests/test_bars_pagination.py::test_a_page_error_returns_what_was_collected_and_is_logged
+FAILED tests/test_chain.py::test_reorder_lines_fails - Failed: DID NOT RAISE ...
+FAILED tests/test_chain.py::test_head_manifest_lists_every_file - KeyError: '...
+FAILED tests/test_chain.py::test_friday_pre_unification_tail_deletion_is_caught
+FAILED tests/test_exits.py::test_explicit_valid_quote_overrides_the_heuristic
+FAILED tests/test_exits.py::test_daily_stop_is_not_a_time_exit - AssertionErr...
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[bars_paginate_in_cycle]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[cooldown_after_reconciled_exit]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[daily_stop_cancels_working]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[exit_records_quote_validity]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[fills_record_filled_qty]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[flat_time_from_config]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[shadow_exit_quote_gate]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[slots_count_a_working_buy]
+FAILED tests/test_harness_and_hygiene.py::test_replay_scenario[status_error_keeps_the_order]
+FAILED tests/test_harness_and_hygiene.py::test_run_all_exit_code_is_zero - As...
+FAILED tests/test_harness_and_hygiene.py::test_locked_out_instance_does_not_touch_the_chain
+FAILED tests/test_harness_and_hygiene.py::test_pt_home_env_var_moves_the_data_directory
+FAILED tests/test_logcounts_report.py::test_report_reproduces_friday - System...
+FAILED tests/test_signals.py::test_stale_last_candle_is_not_scored - assert n...
+FAILED tests/test_signals.py::test_session_open_is_dst_aware - AttributeError...
+FAILED tests/test_universe.py::test_manifest_hashes_match_the_files - Asserti...
+FAILED tests/test_universe.py::test_builder_check_mode_confirms_membership - ...
+25 failed, 83 passed in 1.10s
+
+7/16 scenarios pass
+BLOCKED: bars_paginate_in_cycle, cooldown_after_reconciled_exit, daily_stop_cancels_working, exit_records_quote_validity, fills_record_filled_qty, flat_time_from_config, shadow_exit_quote_gate, slots_count_a_working_buy, status_error_keeps_the_order

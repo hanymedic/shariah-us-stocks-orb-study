@@ -1,0 +1,29 @@
+# /etc/systemd/system/paper-trading-env-sampler.timer
+[Unit]
+Description=Environment sample: every minute through the opening range (09:25-09:40) and the flatten (15:45-16:05), every five minutes through the session otherwise, weekdays
+
+[Timer]
+# EA-64 row 20: this was hourly at the top of the hour while the Description above said "every minute",
+# and hourly misses the two windows the samples exist for - the opening range and the flatten - plus
+# every contention event between them. systemd unions these expressions and fires once per distinct
+# timestamp, so the five-minute line inside a per-minute window costs nothing extra.
+# A2B-09: `09:25..09:40:00` and `15:45..16:05:00` are NOT valid calendar specs - systemd rejects
+# a minute range ("Failed to parse calendar specification ...: Invalid argument") and silently
+# ignores the line, so neither per-minute window ever fired. The sampler was never silent: it kept
+# firing every five minutes through the session and covered both windows at that resolution. What was
+# lost was per-minute resolution inside them, which is the whole point of those two windows. The
+# minutes are listed explicitly, and the window that crosses the hour is
+# two lines because a range cannot cross one. Checked with `systemd-analyze calendar` and
+# `systemd-analyze verify`, and tests/test_monday_ea64_row20_sampler_cadence.py now asks systemd
+# rather than a private regex.
+OnCalendar=Mon..Fri *-*-* 09:25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 15:45,46,47,48,49,50,51,52,53,54,55,56,57,58,59:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 16:00,01,02,03,04,05:00 America/New_York
+# A2B-09 residual: `09..16:00/5` fired until 16:55, ten samples an hour after the close. The
+# session's own cadence is 09:00-15:55; the 16:00-16:05 line above carries the flatten's tail.
+OnCalendar=Mon..Fri *-*-* 09..15:00/5 America/New_York
+AccuracySec=5s
+Unit=paper-trading-env-sampler.service
+
+[Install]
+WantedBy=timers.target

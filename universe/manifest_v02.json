@@ -1,0 +1,323 @@
+{
+ "generated_at": "2026-12-11 17:27:09 ET",
+ "status": "PROVISIONAL LIQUIDITY RANKING",
+ "provisional_because": "Ranked on consolidated daily bars from a public source, not on Alpaca SIP, because the SIP subscription is not active yet. The membership of the pool is settled by his instruction; the order and the cut are provisional and must be recomputed on SIP before the first session.",
+ "pool": {
+  "both_rows_in_workbook": 235,
+  "both_distinct_tickers": 186,
+  "duplicate_rows_collapsed": 49,
+  "why_duplicates": "The workbook lists a company once per index it belongs to, so the 49 NASDAQ-100 rows are all companies already counted in the S&P 500 rows.",
+  "official_fill_added": [
+   "MSFT",
+   "AMZN",
+   "GOOGL",
+   "META"
+  ],
+  "pool_before_fill": 186,
+  "pool_after_fill": 190,
+  "official_source": "S&P Dow Jones Indices, S&P 500 Shariah fact sheet dated 30 October 2026, top ten constituents by index weight",
+  "official_top10": [
+   "AAPL",
+   "NVDA",
+   "MSFT",
+   "AMZN",
+   "GOOGL",
+   "AVGO",
+   "META",
+   "GOOG",
+   "LLY",
+   "TSLA"
+  ],
+  "absent_from_both": [
+   "MSFT",
+   "AMZN",
+   "GOOGL",
+   "META",
+   "GOOG"
+  ]
+ },
+ "share_classes": [
+  {
+   "company": "Alphabet Inc.",
+   "classes_compared": {
+    "GOOGL": 10502092866,
+    "GOOG": 6749086285
+   },
+   "kept": "GOOGL",
+   "dropped": [
+    "GOOG"
+   ],
+   "why": "One company, two share classes. The class with the larger 20-session traded value is kept so the company occupies one slot: GOOGL at $10,502,092,866 a day against GOOG at $6,749,086,285."
+  }
+ ],
+ "ranked": 190,
+ "chosen": 100,
+ "missing_data": [],
+ "cut": {
+  "rank_100": {
+   "ticker": "COR",
+   "adtv_usd_20d": 443682467.0
+  },
+  "rank_101": {
+   "ticker": "GWW",
+   "adtv_usd_20d": 436468998.0
+  },
+  "margin_pct": 1.65
+ },
+ "sources": {
+  "membership": "Comparison workbook, sheet 'Comparison', column D = Both; his file dated 2026-12-11 (S&P Shariah screen as held by SPUS on 11 Dec 2026 against the third-party AAOIFI screen of 29 Nov 2026). Neither is an official index list.",
+  "fill": "S&P Dow Jones Indices, S&P 500 Shariah fact sheet dated 30 October 2026, top ten constituents by index weight",
+  "liquidity": "Yahoo Finance daily bars, 20 completed sessions 2026-11-12 to 2026-12-10"
+ },
+ "not_added": {
+  "only_in_his_file": 56,
+  "only_in_this_file": 34,
+  "neither_passes": 29,
+  "note": "None of these were added. The 29 'Neither passes' and the names the intersection dropped are not re-admitted; the only additions are the official top-ten constituents absent from Both."
+ },
+ "files": {
+  "universe_v02_top100.csv": {
+   "sha256": "04fdac1faaf553a81792e30d6c7c50b92fdc45f2c9bae524e1a1565bc7722b8f",
+   "rows": 100,
+   "bytes": 9137
+  },
+  "universe_v02_pool-190.csv": {
+   "sha256": "ef1a08c007f6fe901e31887cd2db1e57a01182c3b9ad53c169ff42d2f60a80e6",
+   "rows": 190,
+   "bytes": 16858
+  },
+  "universe_v02_dropped.csv": {
+   "sha256": "3b7febb0efe2cd088a0ca0040abaa0c4884e6c8018a66dea2a5b94ccadfd94ba",
+   "rows": 21,
+   "bytes": 2536
+  }
+ },
+ "bucket_counts": {
+  "Both": 235,
+  "Only in the owner's file": 56,
+  "Only in this file": 34,
+  "Neither passes": 29
+ },
+ "dropped_named": [
+  {
+   "ticker": "MSFT",
+   "bucket": "Only in this file",
+   "bucket_meaning": "in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",
+   "workbook_result": "Only in this file",
+   "adtv_usd_20d": 13182370873,
+   "rank_if_added_to_the_pool": 6,
+   "in_the_pool": "yes (official fill)"
+  },
+  {
+   "ticker": "GOOGL",
+   "bucket": "Only in this file",
+   "bucket_meaning": "in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",
+   "workbook_result": "Only in this file",
+   "adtv_usd_20d": 10502092866,
+   "rank_if_added_to_the_pool": 8,
+   "in_the_pool": "yes (official fill)"
+  },
+  {
+   "ticker": "ORCL",
+   "bucket": "Only in this file",
+   "bucket_meaning": "in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",
+   "workbook_result": "Only in this file",
+   "adtv_usd_20d": 3218670802,
+   "rank_if_added_to_the_pool": 14,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "IBM",
+   "bucket": "Only in this file",
+   "bucket_meaning": "in the SPUS-held S&P Shariah screen, not in the third-party AAOIFI screen",
+   "workbook_result": "Only in this file",
+   "adtv_usd_20d": 1497222190,
+   "rank_if_added_to_the_pool": 36,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "V",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 2703413831,
+   "rank_if_added_to_the_pool": 18,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "MA",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 1783860682,
+   "rank_if_added_to_the_pool": 28,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "KO",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 1957726635,
+   "rank_if_added_to_the_pool": 28,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "CVX",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 1664520960,
+   "rank_if_added_to_the_pool": 31,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "CAT",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 1903237571,
+   "rank_if_added_to_the_pool": 28,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "AMGN",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 1266881346,
+   "rank_if_added_to_the_pool": 37,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "SBUX",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 805587596,
+   "rank_if_added_to_the_pool": 64,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "INTC",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 6225723774,
+   "rank_if_added_to_the_pool": 11,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "INTU",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 1054290260,
+   "rank_if_added_to_the_pool": 47,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "SPGI",
+   "bucket": "Only in the owner's file",
+   "bucket_meaning": "in the third-party AAOIFI screen, not in the SPUS-held screen",
+   "workbook_result": "Only in the owner's file",
+   "adtv_usd_20d": 617666493,
+   "rank_if_added_to_the_pool": 82,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "AMZN",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 10980052415,
+   "rank_if_added_to_the_pool": 7,
+   "in_the_pool": "yes (official fill)"
+  },
+  {
+   "ticker": "META",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 9125217605,
+   "rank_if_added_to_the_pool": 10,
+   "in_the_pool": "yes (official fill)"
+  },
+  {
+   "ticker": "COST",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 2764809920,
+   "rank_if_added_to_the_pool": 17,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "WMT",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 3013251518,
+   "rank_if_added_to_the_pool": 16,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "PLTR",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 3328488298,
+   "rank_if_added_to_the_pool": 14,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "HON",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 617744480,
+   "rank_if_added_to_the_pool": 82,
+   "in_the_pool": "no"
+  },
+  {
+   "ticker": "NFLX",
+   "bucket": "Neither passes",
+   "bucket_meaning": "in neither screen",
+   "workbook_result": "Neither passes",
+   "adtv_usd_20d": 2213653297,
+   "rank_if_added_to_the_pool": 22,
+   "in_the_pool": "no"
+  }
+ ],
+ "dropped_note": "The named large caps the intersection drops are listed in universe_v02_dropped.csv with their traded value and the rank each would take if added, so the cut is visible rather than silent. Only the official top-ten constituents were re-admitted.",
+ "corrections": [
+  {
+   "at": "2026-12-12",
+   "by": "code audit (see docs/AUDIT-2026-12-12.md, finding 15)",
+   "what": "files block: the hashes were those of an earlier build in which MSFT had a blank company name (top100 9278d70a..., pool c6a8bf91..., under the name universe_v02_pool.csv). The delivered, approved files carry 'Microsoft Corp'; the block now names the delivered files and their hashes. The CSVs themselves were not changed.",
+   "previous_files_block": {
+    "universe_v02_top100.csv": {
+     "sha256": "9278d70a163eb413f4a99389d927a9c73ba7078af703e814b7d9613854276ec5",
+     "rows": 100,
+     "bytes": 9143
+    },
+    "universe_v02_pool.csv": {
+     "sha256": "c6a8bf91a0dcd49dd35b0a984fa746e0525edd0704994d275e8eb04db242f7c0",
+     "rows": 190,
+     "bytes": 16864
+    },
+    "universe_v02_dropped.csv": {
+     "sha256": "380d67faefd353a42aceecc135ff246a3347d0067c2f10c4b2c17b8af48443d3",
+     "rows": 21,
+     "bytes": 2458
+    }
+   },
+   "reproduced": "build_universe_v02.py, with MSFT added to its company names and its paths made arguments, rebuilds both CSVs byte for byte from the liquidity figures they carry"
+  },
+  {
+   "at": "2026-12-13",
+   "by": "name scrub on the published tree",
+   "what": "files block: universe_v02_dropped.csv was rewritten by the name scrub AFTER this manifest was generated, and this block kept describing the pre-scrub bytes. What changed: 20 cells in the `bucket` and `workbook_result` columns on 10 rows, where the phrase naming the owner in the comparison label was replaced with 'Only in the owner's file'; the line endings went from CRLF to LF; and no numeric cell changed - the header, the tickers, the traded values and the ranks are identical. The entry now pins the file that is in the tree, and this note is the record of what moved it. The other two CSVs were not touched and still match their hashes."
+  }
+ ]
+}

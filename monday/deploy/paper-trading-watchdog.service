@@ -1,0 +1,30 @@
+# /etc/systemd/system/paper-trading-watchdog.service
+[Unit]
+Description=Paper-trading watchdog process: stopped engine, feed drop over two minutes, broken chain
+After=paper-trading-engine.service
+
+[Service]
+Type=simple
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TZ=America/New_York
+CPUAffinity=6
+ExecStartPre=+/usr/local/bin/pt-stage-creds
+ExecStartPre=/usr/local/bin/pt-preflight
+ExecStart=/opt/paper-trading/.venv/bin/python -m monday.watchdog /var/lib/paper-trading/current
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/paper-trading/watchdog/watchdog.out.log
+StandardError=append:/var/log/paper-trading/watchdog/watchdog.err.log
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/paper-trading /var/lib/paper-trading /var/log/paper-trading
+
+[Install]
+WantedBy=multi-user.target

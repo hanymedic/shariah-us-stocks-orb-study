@@ -1,0 +1,40 @@
+[Unit]
+Description=Paper desk portal (reads the engine's files, serves the three screens)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=paperdesk
+Group=paperdesk
+# The session directory the engine writes for the current day. Update the date here, or point it at
+# a fixed "current" symlink the engine's own deploy step repoints each morning.
+Environment=PORTAL_HOME=/srv/paper/sessions/2026-12-14
+Environment=PORTAL_PORT=8787
+Environment=PORTAL_HOST=127.0.0.1
+# Both of these are set, and the service refuses to start without them. Left to the convention, the
+# live view read a single session (a "current" symlink is not a dated directory, so the parent-of-
+# home guess does not apply) and the holdout seal was looked for in a directory nobody promised.
+Environment=PORTAL_SESSIONS=/srv/paper/sessions
+Environment=PORTAL_REPLAY_DIR=/srv/paper/replay
+# The portal's own running-total series (the books card's line). The session home is mounted
+# read-only below, so this must be a writable directory; StateDirectory gives the service one under
+# /var/lib/paperdesk and systemd creates it. If it cannot be written the card says so in words
+# instead of drawing nothing.
+Environment=PORTAL_SERIES_DIR=/var/lib/paperdesk/portal_series
+WorkingDirectory=/srv/paper/portal
+ExecStart=/usr/bin/python3 /srv/paper/portal/serve.py --strict-paths --home ${PORTAL_HOME} --port ${PORTAL_PORT} --host ${PORTAL_HOST} --sessions ${PORTAL_SESSIONS} --replay-dir ${PORTAL_REPLAY_DIR}
+Restart=always
+RestartSec=3
+
+# it reads the engine's files and writes nothing
+ReadOnlyPaths=/srv/paper/sessions
+StateDirectory=paperdesk
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

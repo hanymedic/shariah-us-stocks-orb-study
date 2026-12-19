@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh the broker snapshot every minute during the session
+
+[Timer]
+# 13:00-21:59 UTC is the session plus its edges in winter time; the service is cheap and idempotent.
+OnCalendar=Mon..Fri *-*-* 13..21:*:00 UTC
+AccuracySec=5s
+Persistent=false
+Unit=broker-orders.service
+
+[Install]
+WantedBy=timers.target

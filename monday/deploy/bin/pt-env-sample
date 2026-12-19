@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# One environment sample per minute while the market is open. Records what the box
+# was doing beside the engine, so a latency number can be read as Alpaca or as his
+# own workload. Read-only: it touches nothing but its own log and state file.
+# 13 Dec 2026: a failed write is a failed sample. Both writes are checked and the script
+# exits non-zero; the installed copy keeps the old behaviour until the next deploy.
+set -euo pipefail
+
+STATE_DIR="${STATE_DIR:-/var/lib/paper-trading}"
+LOG_DIR="${LOG_DIR:-/var/log/paper-trading}"
+UNIT="${ENGINE_UNIT:-paper-trading-engine.service}"
+LLAMA_PROC="${LLAMA_PROC:-llama-server}"
+OUT_DIR="$LOG_DIR/env"
+mkdir -p "$OUT_DIR" "$STATE_DIR/env" || { echo "pt-env-sample: cannot create $OUT_DIR or $STATE_DIR/env" >&2; exit 1; }
+OUT="$OUT_DIR/host-$(TZ=America/New_York date +%F).jsonl"
+PREV="$STATE_DIR/env/prev.json"
+
+now=$(date +%s)
+read -r load1 load5 load15 runnable _ < /proc/loadavg
+runnable_n="${runnable%%/*}"
+runq="${runnable##*/}"
+
+mem_avail_kb=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
+cpu_line=$(head -1 /proc/stat)
+set -- $cpu_line
+shift
+u=$1; n=$2; s=$3; i=$4; w=$5; irq=$6; sirq=$7; steal=$8; guest=${9:-0}; gnice=${10:-0}
+total=$((u+n+s+i+w+irq+sirq+steal))
+idle_all=$((i+w))
+
+prev_total=0; prev_steal=0; prev_idle=0
+if [[ -f "$PREV" ]]; then
+  prev_total=$(sed -n 's/.*"total":\([0-9]*\).*/\1/p' "$PREV"); prev_total=${prev_total:-0}
+  prev_steal=$(sed -n 's/.*"steal":\([0-9]*\).*/\1/p' "$PREV"); prev_steal=${prev_steal:-0}
+  prev_idle=$(sed -n 's/.*"idle":\([0-9]*\).*/\1/p' "$PREV");  prev_idle=${prev_idle:-0}
+fi
+printf '{"total":%s,"steal":%s,"idle":%s}\n' "$total" "$steal" "$idle_all" > "$PREV" || { echo "pt-env-sample: cannot write $PREV" >&2; exit 1; }
+
+dt_total=$((total - prev_total)); dt_steal=$((steal - prev_steal)); dt_idle=$((idle_all - prev_idle))
+steal_pct=0; busy_pct=0
+if (( dt_total > 0 )); then
+  steal_pct=$(awk -v a="$dt_steal" -v b="$dt_total" 'BEGIN{printf "%.2f", 100*a/b}')
+  busy_pct=$(awk -v i="$dt_idle" -v b="$dt_total" 'BEGIN{printf "%.2f", 100*(b-i)/b}')
+fi
+
+llama_state=$(systemctl is-active rtaia-llama-server.service 2>/dev/null || true)
+[[ -n "$llama_state" ]] || llama_state="unknown"
+# A2B-10: `pgrep -c` prints 0 and exits 1 when nothing matches, so `|| echo 0` appended a second 0
+# and jq rejected the row over "0\n0". No llama-server running is the normal state on this box, and
+# it was costing every sample. The count is read once, and `num` below is what makes it safe.
+llama_procs=$(pgrep -c "$LLAMA_PROC" 2>/dev/null || true)
+
+# A2B-10: every value that reaches jq through --argjson is checked first, because one malformed field
+# used to take out the whole row and exit 1. A field that is not a number is written as 0 and named on
+# stderr; the sample is still written, with the rest of the box's state in it.
+num() {
+  local name="$1" v="${2:-}"
+  if [[ "$v" =~ ^-?[0-9]+([.][0-9]+)?$ ]]; then
+    printf '%s' "$v"
+  else
+    printf 'pt-env-sample: %s read as %q, not a number; recording 0\n' "$name" "$v" >&2
+    printf '0'
+  fi
+}
+
+pid=$(systemctl show -p MainPID --value "$UNIT" 2>/dev/null || echo 0)
+# A2B-11: the unit's MainPID is not always the engine. `flock file command` forks and execs the command,
+# so a unit started by the installed pt-engine-run reports the lock wrapper, and every per-PID number
+# below described a process that only holds a file. Follow the unit's main process down to the one whose
+# command line is monday.engine; if the main process is already the engine, this returns it unchanged.
+engine_pid_of() {
+  local root="$1" node kids k n
+  [[ "$root" =~ ^[0-9]+$ ]] && (( root > 0 )) || { printf '0'; return 0; }
+  node="$root"
+  for _ in 1 2 3; do
+    kids="$(pgrep -P "$node" 2>/dev/null | tr '\n' ' ' || true)"
+    kids="${kids% }"
+    [[ -n "$kids" ]] || break
+    for k in $kids; do
+      if tr '\0' ' ' <"/proc/$k/cmdline" 2>/dev/null | grep -q 'monday\.engine'; then
+        printf '%s' "$k"; return 0
+      fi
+    done
+    n=$(printf '%s\n' $kids | wc -l)
+    (( n == 1 )) || break
+    node="$kids"
+  done
+  # No monday.engine within three levels. A main process with exactly one child has handed its work to
+  # that child; otherwise the main process is the best answer there is.
+  kids="$(pgrep -P "$root" 2>/dev/null | tr '\n' ' ' || true)"
+  kids="${kids% }"
+  if [[ -n "$kids" ]] && (( $(printf '%s\n' $kids | wc -l) == 1 )); then
+    printf '%s' "$kids"
+  else
+    printf '%s' "$root"
+  fi
+}
+unit_pid="$pid"
+pid="$(engine_pid_of "$pid")"
+affinity=""; eng_cpu_ticks=0; eng_rss_kb=0; eng_threads=0
+if [[ "$pid" =~ ^[0-9]+$ ]] && (( pid > 0 )) && [[ -r "/proc/$pid/status" ]]; then
+  affinity=$(awk '/Cpus_allowed_list/{print $2}' "/proc/$pid/status")
+  eng_threads=$(awk '/^Threads:/{print $2}' "/proc/$pid/status")
+  eng_rss_kb=$(awk '/VmRSS/{print $2}' "/proc/$pid/status")
+  if [[ -r "/proc/$pid/stat" ]]; then
+    eng_cpu_ticks=$(awk '{print $14+$15}' "/proc/$pid/stat")
+  fi
+fi
+
+jq -nc \
+  --arg ts "$(date -u +%FT%TZ)" \
+  --arg et "$(TZ=America/New_York date +%H:%M)" \
+  --argjson load1 "$(num load1 "$load1")" --argjson load5 "$(num load5 "$load5")" \
+  --argjson load15 "$(num load15 "$load15")" \
+  --argjson runnable "$(num runnable "${runnable_n:-0}")" \
+  --argjson threads "$(num threads "${runq:-0}")" \
+  --argjson mem_avail_kb "$(num mem_available_kb "$mem_avail_kb")" \
+  --argjson steal_pct "$(num cpu_steal_pct "$steal_pct")" \
+  --argjson busy_pct "$(num cpu_busy_pct "$busy_pct")" \
+  --arg llama_state "$llama_state" --argjson llama_procs "$(num llama_procs "$llama_procs")" \
+  --argjson engine_pid "$(num engine_pid "${pid:-0}")" --arg engine_affinity "$affinity" \
+  --argjson engine_unit_pid "$(num engine_unit_pid "${unit_pid:-0}")" \
+  --argjson engine_cpu_ticks "$(num engine_cpu_ticks "${eng_cpu_ticks:-0}")" \
+  --argjson engine_rss_kb "$(num engine_rss_kb "${eng_rss_kb:-0}")" \
+  --argjson engine_threads "$(num engine_threads "${eng_threads:-0}")" \
+  '{ts:$ts, et:$et, load1:$load1, load5:$load5, load15:$load15, runnable:$runnable, threads:$threads,
+    mem_available_kb:$mem_avail_kb, cpu_busy_pct:$busy_pct, cpu_steal_pct:$steal_pct,
+    llama_state:$llama_state, llama_procs:$llama_procs, engine_pid:$engine_pid,
+    engine_unit_pid:$engine_unit_pid,
+    engine_affinity:$engine_affinity, engine_cpu_ticks:$engine_cpu_ticks,
+    engine_rss_kb:$engine_rss_kb, engine_threads:$engine_threads}' >> "$OUT" || { echo "pt-env-sample: cannot append a sample to $OUT" >&2; exit 1; }
+exit 0

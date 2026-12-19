@@ -1,0 +1,11 @@
+# /etc/systemd/system/paper-trading-check.timer
+[Unit]
+Description=Run the paper-account check at 09:30:30 ET, before the 09:39 entry window
+[Timer]
+OnCalendar=Mon..Fri 09:30:30 America/New_York
+AccuracySec=1s
+Persistent=false
+Unit=paper-trading-check.service
+
+[Install]
+WantedBy=timers.target

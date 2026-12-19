@@ -1,0 +1,10 @@
+# /etc/systemd/system/paper-trading-confirm.service
+[Unit]
+Description=paper trading confirm at the exchange calendar's time (state-driven, not a fixed 15:50)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+ExecStart=/usr/local/bin/pt-session-run confirm
+TimeoutStartSec=180

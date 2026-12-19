@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Runs as root before a paper-trading unit starts. The durable credentials live in
+# /etc/paper-trading as root:root 0600 and are never copied to disk again: they are
+# staged into tmpfs for the service user, and PT_HOME gets symlinks to that copy.
+set -Eeuo pipefail
+
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+SVC_USER="${SVC_USER:-papertrade}"
+SRC=/etc/paper-trading
+RUN=/run/pt-creds
+
+install -d -m 0700 -o "$SVC_USER" -g "$SVC_USER" "$RUN"
+install -d -m 0700 -o "$SVC_USER" -g "$SVC_USER" "$PT_HOME"
+
+for name in creds_a.json creds_b.json creds_data.json; do
+  if [[ -f "$SRC/$name" ]]; then
+    install -m 0400 -o "$SVC_USER" -g "$SVC_USER" "$SRC/$name" "$RUN/$name"
+    ln -sfn "$RUN/$name" "$PT_HOME/$name"
+  fi
+done
+chown "$SVC_USER:$SVC_USER" "$PT_HOME"
+exit 0

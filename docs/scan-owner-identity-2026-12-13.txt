@@ -1,0 +1,188 @@
+**Identifiers are shown as placeholders in this copy, on the owner's instruction** - `<the company domain>` and `<the company's AI assistant>` - because the instruction was that nothing of his appears anywhere, and it had no exception for the document that records the removal. The strings themselves are in the owner's message.
+
+SCAN: anything pointing at the owner or the company, in the specification PDFs
+13 December 2026, 02:22 EET
+
+Five layers per file: page text (renderer), pdftotext, document metadata, every
+decompressed stream, and the file's raw bytes.
+
+LITERALS  first name, Latin and Arabic | surname, Latin and Arabic | account handle and
+          spaced forms | company domain, any case, with separator variants | company
+          name, Arabic | <AI name> as a whole phrase | phone number, any spacing, with or
+          without the country code
+          (the literals are not printed here: the repository never carries the name;
+          the term list lives outside it)
+
+==============================================================================
+BEFORE  (repository at 02eb2a9)
+==============================================================================
+04-rules-export-v1.14.pdf                    6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+04-rules-export-v1.18.pdf                    6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+04-rules-export-v1.20.pdf                    6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+Full-Statement-Backend-Frontend-v1.3.pdf     6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+SPEC-v06-2026-12-12.pdf                      0 hits
+rules-history/v1.11-b45fe8ce.pdf             6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+rules-history/v1.12-ed9da124.pdf             6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+rules-history/v1.13-27163d55.pdf             6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+rules-history/v1.7-317a9608.pdf              6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+rules-history/v1.8-f848c2d8.pdf              6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+rules-history/v1.9-c04530a5.pdf              6 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      page-text   rt-ai     <AI name>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+v01-spec-2026-12-11.pdf                      5 hits
+      page-text   domain    <the company domain>
+      page-text   domain-sep <the company domain>
+      pdftotext   domain    <the company domain>
+      pdftotext   domain-sep <the company domain>
+      pdftotext   rt-ai     <AI name>
+
+BEFORE total: 65
+
+==============================================================================
+AFTER  (this set)
+==============================================================================
+04-rules-export-v1.14.pdf                    0 hits   embedded files 0
+04-rules-export-v1.18.pdf                    0 hits   embedded files 0
+04-rules-export-v1.20.pdf                    0 hits   embedded files 0
+Full-Statement-Backend-Frontend-v1.3.pdf     0 hits   embedded files 0
+SPEC-v06-2026-12-12.pdf                      0 hits   embedded files 0
+rules-history/v1.11-b45fe8ce.pdf             0 hits   embedded files 0
+rules-history/v1.12-ed9da124.pdf             0 hits   embedded files 0
+rules-history/v1.13-27163d55.pdf             0 hits   embedded files 0
+rules-history/v1.7-317a9608.pdf              0 hits   embedded files 0
+rules-history/v1.8-f848c2d8.pdf              0 hits   embedded files 0
+rules-history/v1.9-c04530a5.pdf              0 hits   embedded files 0
+v01-spec-2026-12-11.pdf                      0 hits   embedded files 0
+
+AFTER total: 0
+
+==============================================================================
+SHAPES over page text and metadata only (AFTER)
+==============================================================================
+04-rules-export-v1.14.pdf                    {'url': 10}
+04-rules-export-v1.18.pdf                    {'url': 16}
+04-rules-export-v1.20.pdf                    {'url': 16}
+Full-Statement-Backend-Frontend-v1.3.pdf     {'url': 10}
+SPEC-v06-2026-12-12.pdf                      none
+rules-history/v1.11-b45fe8ce.pdf             {'url': 8}
+rules-history/v1.12-ed9da124.pdf             {'url': 8}
+rules-history/v1.13-27163d55.pdf             {'url': 10}
+rules-history/v1.7-317a9608.pdf              {'url': 8}
+rules-history/v1.8-f848c2d8.pdf              {'url': 8}
+rules-history/v1.9-c04530a5.pdf              {'url': 8}
+v01-spec-2026-12-11.pdf                      none
+
+email 0 | phone 0 | street address 0 | postal code 0 | @handle 0, in every file.
+
+URLs found, all of them the documents' own citations:
+   https://clockoutcapital.com/learn/opening-range-
+   https://clockoutcapital.com/learn/opening-rangebreakout-tested
+   https://docs.alpaca.markets/us/docs/about-market-data-api
+   https://docs.alpaca.markets/us/docs/orders-at-alpaca
+   https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data
+   https://forum.alpaca.markets/t/when-is-a-stop-order-triggered/6022
+   https://muslimfinance.net/en/sp500-halal/,
+   https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7428398
+   https://www.backtoast.com/opening-range-breakout
+
+==============================================================================
+PROPER NOUNS (AFTER)
+==============================================================================
+506 distinct capitalised tokens and 122 capitalised pairs were extracted across the
+twelve files and reviewed. The people and companies named, and what each is:
+
+  Mulham Fetna      the cited SSRN author, 04-rules-export-v1.18 and v1.20, SSRN 7428398
+  Alpaca            the broker the spec is written against
+  Musaffa, Zoya,    Sharia screening providers named as data sources
+   Edbiz
+  AAOIFI, Sharia,   the screening standard
+   Muslim Finance
+  Astra, Antigravity,  AI tools named in SPEC-v06 as having reviewed the code
+   Claude
+  Crabel, Backtoast,   cited sources and exchanges
+   Capital, SSRN,
+   NASDAQ, Dow Jones,
+   IEX
+
+None of them is the owner or the company.
+
+==============================================================================
+KNOWN NON-ZERO, NOT IDENTIFIERS
+==============================================================================
+1. The eight bytes 4C 25 40 54 2E 44 75 57 inside the embedded DejaVuSans font
+   program in each of the eleven English files satisfy a loose email regex. Font
+   binary, renders nothing, not an address. Recorded by the register when the
+   address was redacted. Making it zero needs the font re-subset, which is the
+   re-export the standard forbids.
+2. Four markdown files under docs/ carry the phrase the company's AI assistant as the subject
+   of the record: CHANGELOG-DECISIONS.md, NOTE-provenance-correction-2026-12-13.md,
+   RESPONSE-provenance-2026-12-13.md, RESPONSE-domain-2026-12-13.md. Not in this
+   set, untouched by instruction.
+
+==============================================================================
+NOT CLOSED BY THIS SCAN
+==============================================================================
+- The email: shape only. No literal of his email exists in memory, the repository,
+  or a connected mailbox.
+- The address: shape only. The literal is deliberately unrecorded; the placeholder
+  "the operator's address" stands where it was.
+- The surname: never established. The register records only that the first name
+  appeared in the files.

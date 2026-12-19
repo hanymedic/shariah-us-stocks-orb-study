@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Run one session step (close|confirm) at the exchange calendar's time for the day,
+# read from the day's state.json, not from a fixed clock. Never guesses the close.
+set -Eeuo pipefail
+STEP="${1:?usage: pt-session-run close|confirm}"
+APP_DIR="${APP_DIR:-/opt/paper-trading}"
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+STATE="${PT_STATE:-$PT_HOME/state.json}"
+LOG="${PT_SESSION_LOG:-/var/log/paper-trading/session-run.log}"
+PYTHON="${ENGINE_PYTHON:-/opt/paper-trading/.venv/bin/python}"
+case "$STEP" in
+  close)   KEY=flat_by;    CMD=close ;;
+  confirm) KEY=confirm_by; CMD=confirm ;;
+  *) echo "unknown step: $STEP" >&2; exit 64 ;;
+esac
+say() { local m; m="$(date -u +%FT%TZ) $STEP $*"; printf '%s\n' "$m" >>"$LOG"; printf '%s\n' "$m" >&2; }
+read_state() { python3 - "$STATE" "$1" <<'PY'
+import json,sys
+try: d=json.load(open(sys.argv[1]))
+except Exception: print(""); raise SystemExit(0)
+v=d.get(sys.argv[2])
+print("" if v is None else v)
+PY
+}
+# a missing, null, empty or "00:00" value is an uninitialised close time, not midnight.
+unset_value() {
+  local v="${1//[[:space:]]/}"
+  case "$v" in ""|"00:00"|"0:00"|"00:00:00"|"0:00:00") return 0 ;; *) return 1 ;; esac
+}
+RAW="$(read_state "$KEY")"
+NOW_ET="$(TZ=America/New_York date +%H:%M)"
+TODAY_ET="$(TZ=America/New_York date +%F)"
+DAY="$(read_state session_date)"
+say "fire: now $NOW_ET ET, $KEY read as '${RAW}', session_date '${DAY}'"
+# F10: the state is today's session or it is not acted on. A state.json left by an earlier day carries
+# that day's flat_by/confirm_by, and closing or confirming on it would act on a session that is over
+# (or report "no session" for a refusal that belonged to another day). The pre-open writes today's
+# date even when it refuses the session, so a different or missing date means no pre-open ran today.
+if [ "$DAY" != "$TODAY_ET" ]; then
+  say "ALERT $STATE is for session_date '${DAY}', not today's session $TODAY_ET (America/New_York); refusing to $CMD on a stale state"
+  exit 65
+fi
+if unset_value "$RAW"; then
+  if [ -n "$(read_state session_refused)" ]; then
+    say "no session today (pre-open refused: $(read_state session_refused)); nothing to do"
+    exit 0
+  fi
+  say "ALERT $KEY is unset ('${RAW}') in $STATE and no session_refused; refusing to guess the '$KEY' time"
+  exit 1
+fi
+TARGET="$RAW"
+if [[ "$NOW_ET" < "$TARGET" ]]; then
+  say "not yet: $NOW_ET ET, $KEY is $TARGET"
+  exit 0
+fi
+say "due: $NOW_ET ET, $KEY is $TARGET; running engine $CMD"
+# A2B-12: the close and confirm units carry WorkingDirectory=/opt/paper-trading, and this is the other
+# half - the step runs in the tree even when the script is started by hand or by a unit that has lost
+# the line, because `python -m monday.engine` needs the package importable from the working directory.
+# A missing tree is a failure here, not a step quietly run somewhere else.
+cd "$APP_DIR" || { say "ALERT cannot enter $APP_DIR: the '$CMD' step needs the tree"; exit 1; }
+exec "$PYTHON" -m monday.engine "$CMD" --home "$PT_HOME"

@@ -1,0 +1,29 @@
+# /etc/systemd/system/paper-trading-pull.service
+[Unit]
+Description=Paper-trading five-year SIP pull: one-minute bars, one session at a time, resumable
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TZ=America/New_York
+Environment=PT_HISTORY=/var/lib/paper-trading/history
+CPUAffinity=6-7
+ExecStartPre=+/usr/local/bin/pt-stage-creds
+ExecStartPre=/usr/local/bin/pt-preflight
+ExecStart=/usr/local/bin/pt-pull
+TimeoutStartSec=infinity
+TimeoutStopSec=60
+StandardOutput=append:/var/log/paper-trading/pull/pull.out.log
+StandardError=append:/var/log/paper-trading/pull/pull.err.log
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/paper-trading /var/lib/paper-trading /var/log/paper-trading

@@ -1,0 +1,27 @@
+# /etc/systemd/system/paper-trading-preopen.service
+[Unit]
+Description=Paper-trading pre-open: universe lock and hashes, volume baseline, books declared
+After=network-online.target paper-trading-engine.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TZ=America/New_York
+CPUAffinity=6
+ExecStartPre=+/usr/local/bin/pt-stage-creds
+ExecStartPre=/usr/local/bin/pt-preflight
+ExecStart=/opt/paper-trading/.venv/bin/python -m monday.engine preopen --home /var/lib/paper-trading/current
+TimeoutStartSec=1800
+StandardOutput=append:/var/log/paper-trading/engine/preopen.log
+StandardError=append:/var/log/paper-trading/engine/preopen.log
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/paper-trading /var/lib/paper-trading /var/log/paper-trading

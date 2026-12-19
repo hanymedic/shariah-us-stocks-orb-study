@@ -1,0 +1,16 @@
+# /etc/systemd/system/paper-trading-engine.timer
+[Unit]
+Description=Start the day's paper-trading engine process at 07:00 ET on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 07:00:00 America/New_York
+AccuracySec=30s
+# false on purpose: the timer does not start a missed session by itself. A box that was down
+# at 07:00 does not start the engine at boot hours later; the outer watchdog reports the miss.
+# This is about the timer only. An engine started by hand after the open recovers the day's
+# bars and may enter inside the entry window, under SPEC section 2.9 (Restarts).
+Persistent=false
+Unit=paper-trading-engine.service
+
+[Install]
+WantedBy=timers.target

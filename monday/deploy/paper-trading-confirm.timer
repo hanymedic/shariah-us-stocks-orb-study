@@ -1,0 +1,14 @@
+# /etc/systemd/system/paper-trading-confirm.timer
+[Unit]
+Description=Fires around both possible confirms; the service acts only when the day's confirm_by has come
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 12:52:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 12:57:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 13:02:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 15:52:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 15:57:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 16:02:00 America/New_York
+Persistent=false
+AccuracySec=1s
+Unit=paper-trading-confirm.service

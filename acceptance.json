@@ -1,0 +1,930 @@
+{
+ "generated_at": "2026-12-12T01:00:59-0500",
+ "items": {
+  "1-16-17": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the replay builder",
+   "expect": null,
+   "id": "1-16-17",
+   "kind": "not-run",
+   "name": "Items 1, 16 and 17: the 20 scenarios ported, run_day, and the two contract tests shipped in our tree",
+   "note": "owned by the replay builder",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  },
+  "10": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_engine.py",
+    "-k",
+    "close"
+   ],
+   "counts": {
+    "deselected": 11,
+    "errors": 0,
+    "failed": 0,
+    "passed": 2,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "..                                                                       [100%] | 2 passed, 11 deselected in 0.53s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "10",
+   "kind": "pytest",
+   "name": "Item 10: the 15:50 close and the 15:52 zero check",
+   "note": null,
+   "problems": [],
+   "seconds": 0.8,
+   "status": "pass",
+   "timeout": 300
+  },
+  "11-12": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_safety.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 11,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "...........                                                              [100%] | 11 passed in 0.71s",
+   "expect": {
+    "min_passed": 5
+   },
+   "id": "11-12",
+   "kind": "pytest",
+   "name": "Items 11 and 12: a stream drop over two minutes, a halt and a resume",
+   "note": null,
+   "problems": [],
+   "seconds": 1.0,
+   "status": "pass",
+   "timeout": 300
+  },
+  "13": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_instrumentation.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 5,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".....                                                                    [100%] | 5 passed in 1.88s",
+   "expect": {
+    "min_passed": 5
+   },
+   "id": "13",
+   "kind": "pytest",
+   "name": "Item 13: the guards, including the 5 s stale quote",
+   "note": null,
+   "problems": [],
+   "seconds": 2.2,
+   "status": "pass",
+   "timeout": 300
+  },
+  "14": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_books.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 23,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".......................                                                  [100%] | 23 passed in 0.13s",
+   "expect": {
+    "min_passed": 15
+   },
+   "id": "14",
+   "kind": "pytest",
+   "name": "Item 14: the virtual books, the trade-triggered stop and the V6 floors",
+   "note": null,
+   "problems": [],
+   "seconds": 0.4,
+   "status": "pass",
+   "timeout": 300
+  },
+  "15": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_chain.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 9,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".........                                                                [100%] | 9 passed in 0.05s",
+   "expect": {
+    "min_passed": 5
+   },
+   "id": "15",
+   "kind": "pytest",
+   "name": "Item 15: the chain verifies with per-file counts",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "15a": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_latency.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 3,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "...                                                                      [100%] | 3 passed in 0.28s",
+   "expect": {
+    "min_passed": 3
+   },
+   "id": "15a",
+   "kind": "pytest",
+   "name": "Item 15a: latency over entry-window minutes only, and the 07:00 check",
+   "note": null,
+   "problems": [],
+   "seconds": 0.6,
+   "status": "pass",
+   "timeout": 300
+  },
+  "15b": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_quotes.py",
+    "-k",
+    "stage"
+   ],
+   "counts": {
+    "deselected": 8,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".                                                                        [100%] | 1 passed, 8 deselected in 0.23s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "15b",
+   "kind": "pytest",
+   "name": "Item 15b: the four entry stage times",
+   "note": null,
+   "problems": [],
+   "seconds": 0.5,
+   "status": "pass",
+   "timeout": 300
+  },
+  "15d": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_quotes.py",
+    "-k",
+    "interest or stream or snapshot"
+   ],
+   "counts": {
+    "deselected": 5,
+    "errors": 0,
+    "failed": 0,
+    "passed": 4,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "....                                                                     [100%] | 4 passed, 5 deselected in 0.27s",
+   "expect": {
+    "min_passed": 2
+   },
+   "id": "15d",
+   "kind": "pytest",
+   "name": "Item 15d: on-demand quotes, subscribe and drop",
+   "note": null,
+   "problems": [],
+   "seconds": 0.6,
+   "status": "pass",
+   "timeout": 300
+  },
+  "15e": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the replay builder",
+   "expect": null,
+   "id": "15e",
+   "kind": "not-run",
+   "name": "Item 15e: ambiguous replay minutes and the target-first bound",
+   "note": "owned by the replay builder",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  },
+  "15f": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the replay builder",
+   "expect": null,
+   "id": "15f",
+   "kind": "not-run",
+   "name": "Item 15f: mean dollars at risk per book",
+   "note": "owned by the replay builder",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  },
+  "16-18-contract": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "test_blind_replay_contract.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 9,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/v06/paper-trading-orb/tests",
+   "evidence": ".........                                                                [100%] | 9 passed in 3.37s",
+   "expect": {
+    "min_passed": 4
+   },
+   "id": "16-18-contract",
+   "kind": "pytest",
+   "name": "Items 16-18: the blind-replay contract (v06 reference checks)",
+   "note": "the reference checks proven against toy engines; our replay is wrapped separately",
+   "problems": [],
+   "seconds": 3.7,
+   "status": "pass",
+   "timeout": 600
+  },
+  "19": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the replay builder",
+   "expect": null,
+   "id": "19",
+   "kind": "not-run",
+   "name": "Item 19: the holdout sealed by the frozen rules' sha256",
+   "note": "owned by the replay builder",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  },
+  "22": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_books.py",
+    "-k",
+    "lever or groups or step_rule"
+   ],
+   "counts": {
+    "passed": 3
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "3 passed, 20 deselected in 0.02s",
+   "expect": {
+    "min_passed": 3
+   },
+   "id": "22",
+   "kind": "pytest",
+   "name": "Item 22: the per-group decision rule for the missed book",
+   "note": null,
+   "problems": [],
+   "seconds": 0.2,
+   "status": "pass",
+   "timeout": 300
+  },
+  "23": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the replay builder",
+   "expect": null,
+   "id": "23",
+   "kind": "not-run",
+   "name": "Item 23: books entering on the \u00a76 limit against the ask path",
+   "note": "owned by the replay builder",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  },
+  "3-15c": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_quotes.py",
+    "-k",
+    "limit_rounds or morning_log"
+   ],
+   "counts": {
+    "deselected": 7,
+    "errors": 0,
+    "failed": 0,
+    "passed": 2,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "..                                                                       [100%] | 2 passed, 7 deselected in 0.12s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "3-15c",
+   "kind": "pytest",
+   "name": "Item 3 and 15c: limit offset, ceil and the tick under $33.33",
+   "note": null,
+   "problems": [],
+   "seconds": 0.4,
+   "status": "pass",
+   "timeout": 300
+  },
+  "4": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_entrywindow.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 6,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "......                                                                   [100%] | 6 passed in 0.50s",
+   "expect": {
+    "min_passed": 5
+   },
+   "id": "4",
+   "kind": "pytest",
+   "name": "Item 4: the 10 s window from acceptance, capped at the minute",
+   "note": null,
+   "problems": [],
+   "seconds": 0.8,
+   "status": "pass",
+   "timeout": 300
+  },
+  "5": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_accounts.py",
+    "-k",
+    "partial"
+   ],
+   "counts": {
+    "deselected": 10,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".                                                                        [100%] | 1 passed, 10 deselected in 0.01s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "5",
+   "kind": "pytest",
+   "name": "Item 5: partial fill at 10 s, remainder cancelled, OCO for the filled quantity",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "6": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_books.py",
+    "-k",
+    "missed"
+   ],
+   "counts": {
+    "deselected": 20,
+    "errors": 0,
+    "failed": 0,
+    "passed": 3,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "...                                                                      [100%] | 3 passed, 20 deselected in 0.01s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "6",
+   "kind": "pytest",
+   "name": "Item 6: the missed book opens at the first ask after the cancel",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "7": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_accounts.py",
+    "-k",
+    "single_share or odd"
+   ],
+   "counts": {
+    "deselected": 10,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".                                                                        [100%] | 1 passed, 10 deselected in 0.01s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "7",
+   "kind": "pytest",
+   "name": "Item 7: B with an odd quantity and with one share",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "8": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_accounts.py",
+    "-k",
+    "422"
+   ],
+   "counts": {
+    "deselected": 10,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".                                                                        [100%] | 1 passed, 10 deselected in 0.01s",
+   "expect": {
+    "min_passed": 1
+   },
+   "id": "8",
+   "kind": "pytest",
+   "name": "Item 8: a stop rejected with 422 sold at once and logged with its prices",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "9": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_accounts.py",
+    "-k",
+    "daily_stop"
+   ],
+   "counts": {
+    "deselected": 9,
+    "errors": 0,
+    "failed": 0,
+    "passed": 2,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "..                                                                       [100%] | 2 passed, 9 deselected in 0.01s",
+   "expect": {
+    "min_passed": 2
+   },
+   "id": "9",
+   "kind": "pytest",
+   "name": "Item 9: the daily stop in one account only",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "day-sim-1": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "seed1"
+   ],
+   "counts": {
+    "deselected": 49,
+    "errors": 0,
+    "failed": 0,
+    "passed": 24,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "........................                                                 [100%] | 24 passed, 49 deselected in 96.27s (0:01:36)",
+   "expect": {
+    "min_passed": 10,
+    "zero_failed": true
+   },
+   "id": "day-sim-1",
+   "kind": "pytest",
+   "name": "Whole-day simulation, seed 1",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 96.8,
+   "status": "pass",
+   "timeout": 600
+  },
+  "day-sim-13": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "seed13"
+   ],
+   "counts": {
+    "deselected": 61,
+    "errors": 0,
+    "failed": 0,
+    "passed": 12,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "............                                                             [100%] | 12 passed, 61 deselected in 63.08s (0:01:03)",
+   "expect": {
+    "min_passed": 10,
+    "zero_failed": true
+   },
+   "id": "day-sim-13",
+   "kind": "pytest",
+   "name": "Whole-day simulation, seed 13",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 63.7,
+   "status": "pass",
+   "timeout": 600
+  },
+  "day-sim-2": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "seed2"
+   ],
+   "counts": {
+    "deselected": 61,
+    "errors": 0,
+    "failed": 0,
+    "passed": 12,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "............                                                             [100%] | 12 passed, 61 deselected in 65.01s (0:01:05)",
+   "expect": {
+    "min_passed": 10,
+    "zero_failed": true
+   },
+   "id": "day-sim-2",
+   "kind": "pytest",
+   "name": "Whole-day simulation, seed 2",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 65.7,
+   "status": "pass",
+   "timeout": 600
+  },
+  "day-sim-3": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "seed3"
+   ],
+   "counts": {
+    "deselected": 61,
+    "errors": 0,
+    "failed": 0,
+    "passed": 12,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "............                                                             [100%] | 12 passed, 61 deselected in 63.62s (0:01:03)",
+   "expect": {
+    "min_passed": 10,
+    "zero_failed": true
+   },
+   "id": "day-sim-3",
+   "kind": "pytest",
+   "name": "Whole-day simulation, seed 3",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 64.2,
+   "status": "pass",
+   "timeout": 600
+  },
+  "day-sim-5": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "seed5"
+   ],
+   "counts": {
+    "deselected": 61,
+    "errors": 0,
+    "failed": 0,
+    "passed": 12,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "............                                                             [100%] | 12 passed, 61 deselected in 63.44s (0:01:03)",
+   "expect": {
+    "min_passed": 10,
+    "zero_failed": true
+   },
+   "id": "day-sim-5",
+   "kind": "pytest",
+   "name": "Whole-day simulation, seed 5",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 64.1,
+   "status": "pass",
+   "timeout": 600
+  },
+  "day-sim-8": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "seed8"
+   ],
+   "counts": {
+    "deselected": 61,
+    "errors": 0,
+    "failed": 0,
+    "passed": 12,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "............                                                             [100%] | 12 passed, 61 deselected in 63.70s (0:01:03)",
+   "expect": {
+    "min_passed": 10,
+    "zero_failed": true
+   },
+   "id": "day-sim-8",
+   "kind": "pytest",
+   "name": "Whole-day simulation, seed 8",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 64.3,
+   "status": "pass",
+   "timeout": 600
+  },
+  "day-sim-forced": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_day_simulation.py",
+    "-k",
+    "forced_daily_stop"
+   ],
+   "counts": {
+    "deselected": 72,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": ".                                                                        [100%] | 1 passed, 72 deselected in 5.02s",
+   "expect": {
+    "min_passed": 1,
+    "zero_failed": true
+   },
+   "id": "day-sim-forced",
+   "kind": "pytest",
+   "name": "Whole-day simulation, forced daily-stop day",
+   "note": "recorded at the earlier path tests/test_day_simulation.py; the item now runs legacy/tests/test_day_simulation.py from legacy/, drives the earlier engine rather than monday/, and a re-run is owed",
+   "problems": [],
+   "seconds": 5.3,
+   "status": "pass",
+   "timeout": 600
+  },
+  "fast": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "--ignore=tests/test_day_simulation.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 288,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "........................................................................ [ 75%] | ........................................................................ [100%] | 288 passed in 17.78s",
+   "expect": {
+    "min_passed": 200
+   },
+   "id": "fast",
+   "kind": "pytest",
+   "name": "The fast suite (every test except the whole-day simulation)",
+   "note": "recorded before the legacy move, when tests/test_day_simulation.py sat in tests/; the item now runs the suite with no --ignore because pytest.ini's testpaths is tests/, and a re-run is owed",
+   "problems": [],
+   "seconds": 18.1,
+   "status": "pass",
+   "timeout": 600
+  },
+  "feed": {
+   "cmd": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_monday_feed.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 8,
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb",
+   "evidence": "........                                                                 [100%] | 8 passed in 0.03s",
+   "expect": {
+    "min_passed": 5
+   },
+   "id": "feed",
+   "kind": "pytest",
+   "name": "The feed gate: SIP requested, refusal instead of a silent fallback",
+   "note": null,
+   "problems": [],
+   "seconds": 0.3,
+   "status": "pass",
+   "timeout": 300
+  },
+  "relay": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the deployment, pending the watcher",
+   "expect": null,
+   "id": "relay",
+   "kind": "not-run",
+   "name": "Item 11 delivery: a mail or chat relay",
+   "note": "owned by the deployment, pending the watcher",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  },
+  "scenarios": {
+   "cmd": [
+    "/usr/bin/python3",
+    "harness/run_all.py"
+   ],
+   "counts": {
+    "deselected": 0,
+    "errors": 0,
+    "failed": 0,
+    "passed": 0,
+    "scenarios": "20/20",
+    "skipped": 0
+   },
+   "cwd": "/downloads/work/paper-trading-orb/engine",
+   "evidence": "      ok   the working sell carries its rule, so the ban lands when it fills |       ok   the log chain verifies after the cycle | 20/20 scenarios pass",
+   "expect": {
+    "contains": "20/20 scenarios pass"
+   },
+   "id": "scenarios",
+   "kind": "script",
+   "name": "The 20 replay scenarios of the base repository",
+   "note": "recorded at the earlier path engine/harness; the item now runs legacy/engine/harness/run_all.py, and a re-run is owed",
+   "problems": [],
+   "seconds": 0.2,
+   "status": "pass",
+   "timeout": 600
+  },
+  "vps": {
+   "cmd": null,
+   "counts": {},
+   "cwd": null,
+   "evidence": "owned by the needs the VPS",
+   "expect": null,
+   "id": "vps",
+   "kind": "not-run",
+   "name": "15a live: a real 07:00 run on the VPS with the SIP stream",
+   "note": "owned by the needs the VPS",
+   "problems": [],
+   "seconds": 0.0,
+   "status": "not run"
+  }
+ },
+ "python": "3.10.12",
+ "root": "/downloads/work/paper-trading-orb",
+ "summary": {
+  "fail": 0,
+  "not_run": 7,
+  "pass": 27,
+  "total": 34
+ },
+ "verdict": "all automated checks pass"
+}

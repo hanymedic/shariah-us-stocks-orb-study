@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# The persistent engine under a single-instance flock. Exit 75 = another instance
+# holds the lock; systemd does not retry that.
+set -Eeuo pipefail
+
+APP_DIR="${APP_DIR:-/opt/paper-trading}"
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+STATE_DIR="${STATE_DIR:-/var/lib/paper-trading}"
+
+cd "$APP_DIR"
+date -u +%FT%TZ >"$STATE_DIR/engine.started"
+
+# What this process actually got, so the session record can say it later.
+mkdir -p "${LOG_DIR:-/var/log/paper-trading}/engine" 2>/dev/null
+{
+  printf '%s start\n' "$(date -u +%FT%TZ)"
+  printf '  cpus_allowed_list: %s\n' "$(awk '/Cpus_allowed_list/{print $2}' /proc/self/status)"
+  printf '  python: %s\n' "$("$APP_DIR/.venv/bin/python" -V 2>&1)"
+  printf '  llama_server: %s\n' "$(systemctl is-active rtaia-llama-server.service 2>/dev/null || echo unknown)"
+  printf '  loadavg: %s\n' "$(cat /proc/loadavg)"
+  printf '  mem_available_kb: %s\n' "$(awk '/MemAvailable/{print $2}' /proc/meminfo)"
+  printf '  tree_sha: %s\n' "$(cd "$APP_DIR" && find . -name '*.py' -not -path './.venv/*' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)"
+} >>"${LOG_DIR:-/var/log/paper-trading}/engine/startup.log"
+exec 9>"$STATE_DIR/engine.lock"
+flock --nonblock --conflict-exit-code 75 9 || exit 75
+# A2B-11: the lock is taken on a file descriptor and then the engine is exec'd, so the process systemd
+# calls the unit's MainPID IS the engine. `flock file command` forks and execs the command, which left
+# the unit's main process a wrapper holding a file: `systemctl status` cpu/memory and every per-PID
+# sample described the wrapper, and the engine's own numbers were never recorded anywhere. The fd is
+# inherited across the exec, so the lock is held for exactly the engine's life.
+exec "$APP_DIR/.venv/bin/python" -m monday.engine run --home "$PT_HOME"

@@ -1,0 +1,12 @@
+# /etc/systemd/system/paper-trading-backstop.timer
+[Unit]
+Description=Run the flatten backstop from the session's own flatten
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 12:40:00 America/New_York
+AccuracySec=1s
+Persistent=true
+Unit=paper-trading-backstop.service
+
+[Install]
+WantedBy=timers.target

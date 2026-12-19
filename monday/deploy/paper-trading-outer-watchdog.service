@@ -1,0 +1,15 @@
+# /etc/systemd/system/paper-trading-outer-watchdog.service
+[Unit]
+Description=Paper-trading outer watchdog: one check, outside the engine and its own watchdog
+After=paper-trading-engine.service
+
+[Service]
+Type=oneshot
+User=papertrade
+Group=papertrade
+EnvironmentFile=-/etc/paper-trading/alert.env
+Environment=PT_HOME=/var/lib/paper-trading/current
+Environment=STATE_DIR=/var/lib/paper-trading
+Environment=LOG_DIR=/var/log/paper-trading
+ExecStart=/usr/local/bin/pt-outer-watchdog
+Nice=5

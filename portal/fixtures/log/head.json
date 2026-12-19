@@ -1,0 +1,40 @@
+{
+ "head": "9c1f7b0a4e2d8f31",
+ "carry": "4130e7c91465397c",
+ "at": "2026-12-14 10:15:03 ET",
+ "file": "bars.jsonl",
+ "files": {
+  "decisions": {
+   "count": 12,
+   "last": "ca707a3fab173a02"
+  },
+  "rejections": {
+   "count": 1180,
+   "last": "0849642f5cb8b9330"
+  },
+  "fills": {
+   "count": 14,
+   "last": "e549dbbee6d504d78"
+  },
+  "shadow_book": {
+   "count": 8,
+   "last": "273bbaee8513cea05"
+  },
+  "system": {
+   "count": 52,
+   "last": "b841912fb0887e203"
+  },
+  "equity": {
+   "count": 138,
+   "last": "9c1f7b0a4e2d8f31"
+  },
+  "quotes": {
+   "count": 2,
+   "last": "55ab31c0f7d2e910"
+  },
+  "bars": {
+   "count": 8550,
+   "last": "11f0a7c93b6d5e28"
+  }
+ }
+}

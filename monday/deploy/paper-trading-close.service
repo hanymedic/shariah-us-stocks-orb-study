@@ -1,0 +1,10 @@
+# /etc/systemd/system/paper-trading-close.service
+[Unit]
+Description=paper trading close at the exchange calendar's time (state-driven, not a fixed 15:50)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/paper-trading
+Environment=PT_HOME=/var/lib/paper-trading/current
+ExecStart=/usr/local/bin/pt-session-run close
+TimeoutStartSec=180

@@ -1,0 +1,58 @@
+FAIL  accepted_buys_hold_slots   2/4 checks  chain ok  orders 5
+      FAIL unfilled buys hold their slots: 2 orders, not 5
+           5 buy orders: ['NVDA', 'MSFT', 'META', 'AVGO', 'AMD']
+      FAIL the other three are rejected as slots full (and go to the shadow book)
+           0 rejected for slots
+FAIL  bars_paginate_in_cycle     2/4 checks  chain ok  orders 0
+      FAIL the bars request follows next_page_token
+           1 bars request(s)
+      FAIL the symbol that sorts last still trades on a 7/7 signal
+           NVDA rejections [{"symbol": "NVDA", "score": 0, "failed": [], "failed_ar": "", "ask": 102.02, "orh": null, "vwap": null, "ema9": null, "vol_ratio": null, "vol_base": null, "spread_pct": null, "stock_gain": null, "qqq_gain": null, "prev": "246cf407ababa24c", "ts_et": "2026-12-11 10:00:30 ET", "log": "rejections.jsonl", "hash": "10493badd9bbcbc1"}], orders 0
+FAIL  cooldown_after_reconciled_exit 2/4 checks  chain ok  orders 1
+      FAIL an exit recorded on reconciliation starts the cooldown
+           [{"symbol": "NFLX", "score": 0, "failed": [], "failed_ar": "", "ask": 0, "orh": null, "vwap": null, "ema9": null, "vol_ratio": null, "vol_base": null, "spread_pct": null, "stock_gain": null, "qqq_gain": null, "prev": "cf641a8cf7f67a96", "ts_et": "2026-12-11 10:00:30 ET", "log": "rejections.jsonl", "hash": "db0bf32b972df862"}, {"symbol": "AMD", "score": 0, "failed": [], "failed_ar": "", "ask": 0, "orh": null, "vwap": null, "ema9": null, "vol_ratio": null, "vol_base": null, "spread_pct": null, "stock_gain": null, "qqq_gain": null, "prev": "db0bf32b972df862", "ts_et": "2026-12-11 10:00:30 ET", "log": "rejections.jsonl", "hash": "40c9b695eeaae044"}]
+      FAIL no re-entry inside the cooldown
+           1 order(s) on NVDA
+FAIL  daily_stop_cancels_working 2/5 checks  chain ok  orders 1
+      FAIL working orders are cancelled and confirmed before the liquidation
+           deletes 1, last delete at call 4, sell at call 18
+      FAIL no order is left working after the daily stop
+           [{"order_id": "o-amd-buy", "symbol": "AMD", "side": "buy", "qty": 100, "sl": 99.35, "tp": 101.3, "client_order_id": "pt-AMD-1"}]
+      FAIL the day halts and the exit is classified daily-stop
+           [{"sym": "NVDA", "code": "daily_stop", "classification": "time"}]
+FAIL  deployment_cap_is_total    2/3 checks  chain ok  orders 1
+      FAIL a 30% position leaves 10% for the next order
+           notional 19995.92 (room 10,000)
+FAIL  exit_records_quote_validity 2/3 checks  chain ok  orders 1
+      FAIL the exit decision and the blotter carry the quote's validity and spread
+           {"blotter": [{"code": "stop", "exit_validity": null, "classification": "stop"}], "decision": [{"rule": "stop", "exit_validity": null, "spread_pct": null}]}
+FAIL  fills_record_filled_qty    2/3 checks  chain ok  orders 1
+      FAIL fills.jsonl records the 3 shares that filled, and the 196 planned
+           [{"order_id": "o-part", "client_order_id": "pt-NVDA-1765400000000", "symbol": "NVDA", "side": "buy", "qty": 196, "decision_price": 102.02, "signal_price": 101.45, "fill": 102.03, "slip_vs_signal_pct": 0.5717, "slippage_bps": 0.98, "commission": 0.98, "status": "partially_filled", "prev": "ef0fd8aa3f42dd91", "ts_et": "2026-12-11 10:00:30 ET", "log": "fills.jsonl", "hash": "b40e66c7b93a1ec0"}]
+FAIL  flat_time_from_config      2/3 checks  chain ok  orders 0
+      FAIL flat_by 15:45 in config closes the position at 15:46
+           []
+FAIL  halted_name_not_bought     2/4 checks  chain ok  orders 1
+      FAIL no order on a name with no quote
+           1 orders
+      FAIL the rejection says why: no_quote
+           []
+FAIL  shadow_exit_quote_gate     2/3 checks  chain ok  orders 0
+      FAIL a shadow is not stopped out on a bid the real book would refuse
+           open 0, closed [{"symbol": "AVGO", "qty": 57, "entry": 350.62, "stop": 348.72, "target": 355.56, "t_in": "2026-12-11 13:20:00 ET", "t_out": "2026-12-11 13:28:12 ET", "exit": 342.57, "rule": "stop", "pnl": -458.85}]
+FAIL  slots_count_a_working_buy  2/4 checks  chain ok  orders 2
+      FAIL a working buy takes the last slot: one buy, not two
+           2 buy order(s): ['AMD', 'NVDA']
+      FAIL the second signal is rejected as slots full
+           []
+FAIL  status_error_keeps_the_order 3/4 checks  chain ok  orders 0
+      FAIL an order whose status could not be read is not cancelled
+           1 cancel(s)
+FAIL  stop_ban_after_execution   2/4 checks  chain ok  orders 1
+      FAIL an unexecuted stop does not ban the name yet
+           ["MSFT"]
+      FAIL the working sell carries its rule, so the ban lands when it fills
+           [{"order_id": "o-stop", "symbol": "MSFT", "side": "sell", "qty": 45.0, "client_order_id": "pt-MSFT-1765400000000", "entry": 441.19, "ar": "\u0628\u064a\u0639: \u0636\u0631\u0628 \u0627\u0644\u0633\u062a\u0648\u0628 438.66 \u2014 \u062e\u0631\u0648\u062c 438.50\u060c \u062e\u0633\u0627\u0631\u0629 2.69 \u0644\u0644\u0633\u0647\u0645", "ev": ["\u0627\u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0644\u064a \u0627\u0634\u062a\u063a\u0644\u062a: \u0627\u0644\u0633\u062a\u0648\u0628 \u0646\u0627\u0642\u0635 0.65% \u0623\u064a 438.66", "\u0627\u0644\u0633\u0639\u0631 \u0648\u0642\u062a \u0627\u0644\u0642\u0631\u0627\u0631: bid 438.50 \u0648\u0622\u062e\u0631 \u0635\u0641\u0642\u0629 438.55 \u0627\u0644\u0633\u0627\u0639\u0629 \u206610:50:20\u2069 \u0628\u062a\u0648\u0642\u064a\u062a \u0646\u064a\u0648\u064a\u0648\u0631\u0643", "\u062a\u0642\u062f\u064a\u0631 \u0642\u0628\u0644 \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0639\u0644\u0649 bid \u0648\u0642\u062a \u0627\u0644\u0642\u0631\u0627\u0631: \u0627\u0644\u062f\u062e\u0648\u0644 \u0643\u0627\u0646 441.19\u060c \u0648\u0627\u0644\u0641\u0631\u0642 2.69 \u0644\u0644\u0633\u0647\u0645 \u0636\u062f\u0643 \u0641\u064a 45 \u0633\u0647\u0645\u060c \u0623\u064a 121.05 \u062f\u0648\u0644\u0627\u0631 \u062e\u0633\u0627\u0631\u0629 \u2014 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0646\u0647\u0627\u0626\u064a \u0641\u064a \u0633\u0637\u0631 \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0627\u0644\u0641\u0639\u0644\u064a", "\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0643\u0627\u0646 438.66 \u0648\u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0637\u0644\u0628 \u0627\u0644\u0633\u0648\u0642 \u0639\u0644\u0649 \u0623\u0648\u0644 bid \u0645\u062a\u0627\u062d 438.50 \u2014 \u0627\u0644\u0641\u0631\u0642 -0.16 \u0644\u0644\u0633\u0647\u0645"], "reason": "stop-loss hit (438.50 <= 438.66)"}]
+
+7/20 scenarios pass
+BLOCKED: accepted_buys_hold_slots, bars_paginate_in_cycle, cooldown_after_reconciled_exit, daily_stop_cancels_working, deployment_cap_is_total, exit_records_quote_validity, fills_record_filled_qty, flat_time_from_config, halted_name_not_bought, shadow_exit_quote_gate, slots_count_a_working_buy, status_error_keeps_the_order, stop_ban_after_execution

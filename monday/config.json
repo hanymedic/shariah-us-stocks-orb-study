@@ -1,0 +1,185 @@
+{
+  "session": {
+    "start_capital": 100000.0,
+    "timezone": "America/New_York",
+    "code_freeze": {
+      "start": "09:25",
+      "end": "16:05"
+    },
+    "preopen_at": "09:25",
+    "entry_window_start": "09:39",
+    "entry_window_end": "15:30",
+    "flat_by": "15:50",
+    "confirm_by": "15:52",
+    "premarket_check_at": "07:00",
+    "daily_stop_pct": 2.0,
+    "daily_stop_note": "his rule, 2026-12-10 22:44: a hard daily stop when total equity drops 2% below starting capital, so 2% below that session's opening equity. At a 100,000 start that is 98,000, which is a day-one example of this rule, not a second rule. There is no fixed level key: a level key is how the two drift apart.",
+    "near_miss_per_minute": 5,
+    "near_miss_per_session": 500
+  },
+  "data": {
+    "feed": "sip",
+    "stream_url": "wss://stream.data.alpaca.markets/v2/sip",
+    "channels": [
+      "trades",
+      "quotes"
+    ],
+    "bars_page_limit": 10000,
+    "bars_max_pages": 50,
+    "max_bar_age_sec": 180,
+    "max_quote_age_sec": 5,
+    "second_half_max_quote_age_sec": 6,
+    "assets_refresh_sec": 60,
+    "latency_p95_warn_ms": 500
+  },
+  "universe": {
+    "pool_csv": "universe/universe_v02_pool-190.csv",
+    "pool_size": 190,
+    "tradeable_count": 100,
+    "liquidity_lookback_sessions": 20,
+    "rank_on": "sip"
+  },
+  "rules": {
+    "position_pct": 20.0,
+    "max_positions": 2,
+    "max_invested_pct": 40.0,
+    "cash_guard_pct": 98.0,
+    "stop_loss_pct": 0.65,
+    "take_profit_pct": 1.3,
+    "max_spread_pct": 0.3,
+    "volume_mult": 1.5,
+    "ema_period": 9,
+    "vol_lookback_days": 20,
+    "benchmark": "QQQ",
+    "cooldown_minutes": 30,
+    "no_reentry_after_stop": true
+  },
+  "execution": {
+    "entry_order_type": "limit",
+    "entry_limit_offset_cents": 1,
+    "time_in_force": "day",
+    "extended_hours": false,
+    "b_split": "half",
+    "b_extra_share_to": "second",
+    "b_second_half_stop_after_target": "entry",
+    "commission_per_share": 0.005,
+    "slippage_pct": 0.02,
+    "entry_limit_floor_cents": 1,
+    "entry_limit_offset_bps": 2,
+    "entry_limit_cap_bps": 3,
+    "entry_cancel_after_sec": 10,
+    "entry_window_sec": 10,
+    "entry_post_window_sec": 60,
+    "entry_sample_sec": 0.5,
+    "decision_latency_declared_sec": 2.0,
+    "decision_latency_note": "SPEC v06 \u00a74 (CL-10): the decision quote is the last quote at or before the candle's close plus this latency. 2.0 s is DECLARED and stays declared until a live session measures the median. A replay sends no orders, so a replay can never have a measured median: the historical figures use this 2.0 s declared value, and it errs against us."
+  },
+  "accounts": {
+    "A": {
+      "label": "full exit at the target",
+      "creds": "creds_a.json"
+    },
+    "B": {
+      "label": "half at target, runner to entry-stop/EMA9/VWAP/15:50",
+      "creds": "creds_b.json"
+    }
+  },
+  "books": {
+    "V0": {
+      "label": "base: the approved rules",
+      "inplay_filter": false,
+      "stop": "pct",
+      "target": true
+    },
+    "V1": {
+      "label": "stocks-in-play: top 20 by relative volume at 09:35",
+      "inplay_filter": true,
+      "top_n_relative_volume": 20,
+      "stop": "pct",
+      "target": true,
+      "declaration_note": "the published replication of this filter lost money before costs; this book tests the paper, it is not a bet on it"
+    },
+    "V2": {
+      "label": "volatility-scaled stop",
+      "stop": "atr",
+      "atr_period": 14,
+      "atr_bars": 14,
+      "atr_timeframe_minutes": 5,
+      "atr_mult": null,
+      "atr_mult_source": "calibrated on the whole pool, never on the trades",
+      "target": true,
+      "position_pct": 20.0
+    },
+    "V3": {
+      "label": "no target, held to 15:50",
+      "inplay_filter": false,
+      "stop": "pct",
+      "target": false
+    },
+    "V4": {
+      "label": "all changes together",
+      "inplay_filter": true,
+      "stop": "atr",
+      "atr_period": 14,
+      "atr_mult": null,
+      "atr_mult_source": "calibrated on the whole pool, never on the trades: SPEC v06 line 281 defines V4 as V1 + V2 + V3, so it inherits V2's k x ATR stop width (A2B-27)",
+      "target": false,
+      "top_n_relative_volume": 20
+    },
+    "V5": {
+      "label": "approved rules with the entry offset at 5 bps (cap 6 bps)",
+      "inplay_filter": false,
+      "stop": "pct",
+      "target": true,
+      "entry_offset_bps": 5,
+      "entry_offset_cap_bps": 6
+    },
+    "V6a": {
+      "label": "no target; floor at +1.30% once profit reaches it, then a 40% giveback trail from the high-water mark, flat at 15:50",
+      "stop": "pct",
+      "target": false,
+      "profit_floor_pct": 1.3,
+      "giveback_pct": 40,
+      "floor_order": "resting stop at the broker at the floor price, patched upward as the high-water mark rises",
+      "trail": "engine-managed with the quote gate",
+      "declaration_note": "the floor is a resting stop order at the broker at the floor price, moved up by patching that leg as the high-water mark rises, so it survives the engine dying; the trail is engine-managed because a 40% giveback is a fraction of the profit, not a fixed distance, and no broker trailing stop can express it. NOT FREE: if the price returns to the floor the resting stop can fill below it through a gap, so this book is A plus a small downside, not A plus free upside"
+    },
+    "V6b": {
+      "label": "identical to V6a except the floor moves to +0.65%",
+      "stop": "pct",
+      "target": false,
+      "profit_floor_pct": 0.65,
+      "giveback_pct": 40,
+      "floor_order": "resting stop at the broker at the floor price, patched upward as the high-water mark rises",
+      "trail": "engine-managed with the quote gate",
+      "declaration_note": "identical to V6a in every way except the floor price; the comparison between V6a and V6b is exactly how much room the runner gets against how much of the gain is protected. NOT FREE for the same reason: a gap through the floor fills below it"
+    }
+  },
+  "inplay": {
+    "decided": false,
+    "min_gap_pct": 0.0,
+    "min_premarket_volume_ratio": 0.0,
+    "note": "inplay.decided and these thresholds are his to set and stay false and zero until he does. V1 and V4 do not wait on them: both trade only the top twenty names by relative volume at 09:35, declared in monday/books.py and hashed before the session"
+  },
+  "watchdog": {
+    "feed_drop_sec": 120,
+    "heartbeat_stale_sec": 180
+  },
+  "log_files": [
+    "system.jsonl",
+    "universe.jsonl",
+    "preopen.jsonl",
+    "bars.jsonl",
+    "window.jsonl",
+    "decisions.jsonl",
+    "rejections.jsonl",
+    "data_gap.jsonl",
+    "fills.jsonl",
+    "shadow_book.jsonl",
+    "books.jsonl",
+    "paired.jsonl",
+    "quotes.jsonl",
+    "equity.jsonl",
+    "watchdog.jsonl"
+  ]
+}

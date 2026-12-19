@@ -1,0 +1,11 @@
+# /etc/systemd/system/paper-trading-backup.timer
+[Unit]
+Description=Chain head backup every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+AccuracySec=30s
+Unit=paper-trading-backup.service
+
+[Install]
+WantedBy=timers.target

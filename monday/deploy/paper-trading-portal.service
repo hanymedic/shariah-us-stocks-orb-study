@@ -1,0 +1,48 @@
+# /etc/systemd/system/paper-trading-portal.service
+[Unit]
+Description=Paper desk portal (static front end over the engine's session files)
+Documentation=file:/opt/paper-trading/portal/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading/portal
+Environment=PORTAL_HOME=/var/lib/paper-trading/current
+# P2: the performance view reads one directory per trading day under --sessions, and the replay's
+# index.json and holdout seal under --replay-dir (portal/README.md, serve.py --help). Without them it
+# fell back to --home, and `current` is not a dated directory, so the view read the one live session
+# and looked fine. --strict-paths makes the service refuse to start if either is ever dropped.
+# /var/lib/paper-trading/replay is where the replay runbook writes index.json; the sessions root is
+# one dated directory per session (YYYY-MM-DD), with `current` the day the engine is writing.
+Environment=PORTAL_SESSIONS=/var/lib/paper-trading/sessions
+Environment=PORTAL_REPLAY_DIR=/var/lib/paper-trading/replay
+# SEAL-ROOT: the holdout seal in force is the one at the data root, the history store
+# (<store>/HOLDOUT-SEAL.json, B2); the replay refuses a different copy beside index.json.
+Environment=PORTAL_SEAL_DIR=/var/lib/paper-trading/history
+# PS2: the portal's own running-total series (portal_model.series_home). /var/lib/paper-trading is
+# read-only to this unit, so the series lives in the unit's own StateDirectory, which systemd
+# creates, gives to User= and leaves writable under ProtectSystem=strict.
+Environment=PORTAL_SERIES_DIR=/var/lib/paper-trading-portal
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/paper-trading/portal/serve.py --strict-paths --home /var/lib/paper-trading/current --sessions /var/lib/paper-trading/sessions --replay-dir /var/lib/paper-trading/replay --port 8791 --host 127.0.0.1
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/paper-trading/portal/portal.out.log
+StandardError=append:/var/log/paper-trading/portal/portal.err.log
+
+# reads the engine's files and writes none of them; writes only its own series (StateDirectory)
+ReadOnlyPaths=/var/lib/paper-trading
+StateDirectory=paper-trading-portal
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

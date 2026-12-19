@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# The five-year SIP pull under systemd. Resumable; one lock so two runs cannot overlap.
+set -Eeuo pipefail
+
+APP_DIR="${APP_DIR:-/opt/paper-trading}"
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+STATE_DIR="${STATE_DIR:-/var/lib/paper-trading}"
+
+cd "$APP_DIR"
+exec 9>"$STATE_DIR/pull.lock"
+flock --nonblock 9 || { echo "another pull is already running" >&2; exit 75; }
+exec "$APP_DIR/.venv/bin/python" /usr/local/bin/pt_pull_history.py "$@"

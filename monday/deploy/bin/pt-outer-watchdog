@@ -1,0 +1,207 @@
+#!/usr/bin/env bash
+# Outer watchdog: the repo's own watchdog lives inside the engine's process tree and
+# can die with it. This one is a timer, outside both. It alerts when the engine unit
+# is not active, or when PT_HOME/heartbeat.json has not moved for two minutes.
+set -uo pipefail
+
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+STATE_DIR="${STATE_DIR:-/var/lib/paper-trading}"
+LOG_DIR="${LOG_DIR:-/var/log/paper-trading}"
+UNIT="${WATCHDOG_UNIT:-paper-trading-engine.service}"
+MAX_SILENCE="${ALERT_MAX_SILENCE_SECONDS:-120}"
+REPEAT="${ALERT_REPEAT_SECONDS:-1800}"
+WEBHOOK="${ALERT_WEBHOOK_URL:-}"
+ALERT_CMD="${ALERT_CMD:-}"
+
+mkdir -p "$LOG_DIR/watchdog" "$STATE_DIR/watchdog" 2>/dev/null
+LOG="$LOG_DIR/watchdog/outer-watchdog.log"
+STATE="$STATE_DIR/watchdog/state"
+
+# A2B-07: a watchdog that cannot record anything must not exit 0. This is the sampler's v154 defect on
+# the program that decides the engine is dead: `mkdir -p ... 2>/dev/null` failed, every write below it
+# failed, and the run exited 0 having said nothing anywhere.
+if [[ ! -d "$LOG_DIR/watchdog" || ! -d "$STATE_DIR/watchdog" ]]; then
+  echo "pt-outer-watchdog: cannot create $LOG_DIR/watchdog or $STATE_DIR/watchdog" >&2
+  exit 1
+fi
+if [[ ! -w "$LOG_DIR/watchdog" || ! -w "$STATE_DIR/watchdog" ]]; then
+  echo "pt-outer-watchdog: $LOG_DIR/watchdog or $STATE_DIR/watchdog is not writable" >&2
+  exit 1
+fi
+
+say() {
+  local m
+  m="$(date -u +%FT%TZ) $*"
+  printf '%s\n' "$m" >>"$LOG" 2>/dev/null || printf '%s\n' "$m" >&2
+}
+now=$(date +%s)
+problems=()
+
+# --- session-window gate (2026-12-13). The engine is now one process per session and exits at
+# confirm, so "engine unit is inactive" is the normal state every evening and would page all
+# night, while leaving the unit disabled made the check silent during the session too.
+# Judge the engine only inside the day's own session window, read from state.json the way
+# pt-session-run reads flat_by. Outside it, say so once and exit without alerting.
+STATE_JSON="${PT_STATE:-$PT_HOME/state.json}"
+# A2B-07: the state file is read once, and a file that is present and cannot be read is a fault rather
+# than an empty answer. The old reader printed "" for both, so an unreadable state.json was
+# indistinguishable from "no confirm_by": the after-confirmation gate never closed, the watchdog judged
+# - and paged - all evening, and with the engine healthy it wrote OK about a box it could not read.
+# rc 3 = no state file yet (the engine has not written one; nothing to report), rc 4 = unreadable.
+state_fields() {
+  python3 - "$STATE_JSON" <<'PYW'
+import json, os, sys
+path = sys.argv[1]
+if not os.path.exists(path):
+    raise SystemExit(3)
+try:
+    with open(path) as fh:
+        d = json.load(fh)
+except Exception:
+    raise SystemExit(4)
+if not isinstance(d, dict):
+    raise SystemExit(4)
+def one(v):
+    return "" if v is None else str(v).replace("\t", " ").replace("\n", " ")
+for k in ("session_refused", "session_refused_day", "confirm_by"):
+    print(one(d.get(k)))
+PYW
+}
+window_off() {
+  say "outside the session window: $1; not judging the engine"
+  printf 'OFF %s\n' "$now" >"$STATE"
+  rm -f "$STATE_DIR/watchdog/ALERT_ACTIVE"
+  exit 0
+}
+state_line="$(state_fields)"
+state_rc=$?
+refused=""; refused_day=""; confirm_by=""; state_error=""
+if (( state_rc == 0 )); then
+  # one field per line, because a tab-joined line cannot be read back: `read` treats tab as IFS
+  # whitespace, so an empty `session_refused` in front of a real `confirm_by` moved the value left.
+  mapfile -t state_f <<<"$state_line"
+  refused="${state_f[0]:-}"; refused_day="${state_f[1]:-}"; confirm_by="${state_f[2]:-}"
+elif (( state_rc == 4 )); then
+  state_error="$STATE_JSON exists and cannot be read: the session window cannot be judged"
+fi
+et_dow=$(TZ=America/New_York date +%u)
+et_today=$(TZ=America/New_York date +%F)
+(( et_dow >= 6 )) && window_off "weekend in New York"
+# A2B-06: a refusal describes the attempt, and its day is what makes it today's. The watchdog used to go
+# OFF on the bare presence of the key, and state.json outlives the process that wrote it - Friday's
+# refusal was still sitting there on Monday, where it reported the session OFF for a day nobody had
+# judged yet, and hid a dead engine all session. OFF now needs the day; an old or missing day is an
+# alarm, because a wrong alert costs one line in a log and a wrong OFF costs the day.
+stale_refusal=""
+if [ -n "$refused" ]; then
+  if [ "$refused_day" = "$et_today" ]; then
+    window_off "no session today (pre-open refused: $refused)"
+  fi
+  stale_refusal="state.json carries a refusal dated '${refused_day:-no day}' that is not today ($et_today): $refused"
+fi
+now_et=$(TZ=America/New_York date +%H:%M)
+# 13 Dec 2026: the window opens five minutes after the engine's own timer fires, not at
+# 09:25. The engine runs from 07:00 ET, so 09:25 left 145 minutes of every session in
+# which a dead engine was invisible - and the old is-enabled suppression hid that
+# completely rather than narrowing it. Five minutes is long enough for a start to show
+# and short enough that a failed start is an alarm at 07:05, not at noon.
+open_et="${SESSION_OPEN_ET:-07:05}"
+[[ "$now_et" < "$open_et" ]] && window_off "before the open ($now_et ET < $open_et)"
+if [ -n "$confirm_by" ]; then
+  # 13 Dec 2026: the engine exits at the confirmation, so the window closes there and not
+  # after it. It used to run ${POST_SESSION_GRACE_MINUTES:-5} minutes past confirm_by, which
+  # with the suppression branch gone would alert on a healthy day, once a minute, for five
+  # minutes after every session. The comparison is >= as well as the default 0: at the
+  # confirm minute itself the engine is exiting, and exiting is not a failure.
+  after_et=$(TZ=America/New_York date -d "$confirm_by today + ${POST_SESSION_GRACE_MINUTES:-0} minutes" +%H:%M 2>/dev/null || echo "")
+  if [ -n "$after_et" ] && [[ ! "$now_et" < "$after_et" ]]; then
+    window_off "at or after the confirmation ($now_et ET >= $after_et)"
+  fi
+fi
+# inside the window from here on: the checks below run as before
+[ -n "$state_error" ] && problems+=("$state_error")
+[ -n "$stale_refusal" ] && problems+=("$stale_refusal")
+
+state="$(systemctl is-active "$UNIT" 2>/dev/null || true)"
+enabled_state="$(systemctl is-enabled "$UNIT" 2>/dev/null || true)"
+[[ -n "$state" ]] || state="unknown"
+[[ -n "$enabled_state" ]] || enabled_state="unknown"
+if [[ "$state" != "active" ]]; then
+  # 13 Dec 2026: inside the session window an inactive engine is the alarm, whatever
+  # the unit's enablement says. This branch used to exit 0 without alerting whenever
+  # `systemctl is-enabled` did not answer exactly "enabled", which suppressed the one
+  # state this watchdog exists to catch, on a string comparison. is-enabled is a
+  # detail in the alert text now, not a vote.
+  problems+=("engine unit is $state (is-enabled: $enabled_state)")
+fi
+
+hb="$PT_HOME/heartbeat.json"
+if [[ -f "$hb" ]]; then
+  age=$(( now - $(stat -c %Y "$hb") ))
+  (( age > MAX_SILENCE )) && problems+=("heartbeat is ${age}s old (limit ${MAX_SILENCE}s)")
+else
+  problems+=("no heartbeat.json in $PT_HOME")
+fi
+
+if [[ -f "$hb" ]] && command -v jq >/dev/null 2>&1; then
+  for key in last_quote_ts last_bar_ts last_message_at; do
+    val="$(jq -r --arg k "$key" '.[$k] // empty' "$hb" 2>/dev/null)"
+    [[ -n "$val" ]] || continue
+    ts="$(date -d "$val" +%s 2>/dev/null || echo 0)"
+    if (( ts == 0 )); then
+      # A2B-07: a timestamp it cannot read used to be skipped, which is a stale quote read as a fresh
+      # one. It is a problem now, named with the value it could not read.
+      problems+=("${key} is not a timestamp the watchdog can read ('$val')")
+      continue
+    fi
+    age=$(( now - ts ))
+    (( age > MAX_SILENCE )) && problems+=("${key} is ${age}s old (limit ${MAX_SILENCE}s)")
+  done
+elif [[ -f "$hb" ]]; then
+  # A2B-07: without jq the three timestamps used to be skipped in silence and the run still wrote OK.
+  # A2B-08's verdict on the heartbeat's age reaches only the Python path, so nothing else checks them.
+  problems+=("jq is not installed: the heartbeat's timestamps (last_quote_ts, last_bar_ts, last_message_at) cannot be read")
+fi
+
+send() {
+  local msg="$1"
+  if [[ -n "$ALERT_CMD" ]]; then
+    printf '%s\n' "$msg" | $ALERT_CMD >/dev/null 2>&1
+  elif [[ -n "$WEBHOOK" ]]; then
+    command -v curl >/dev/null 2>&1 || { say "alert not sent: no curl"; return 1; }
+    jq -nc --arg m "$msg" --arg h "$(hostname)" '{text:$m,host:$h}' \
+      | curl -sS -m 10 -X POST -H 'Content-Type: application/json' --data-binary @- "$WEBHOOK" >/dev/null 2>&1
+  else
+    say "ALERT (no channel configured) $msg"
+    printf '%s\n' "$msg" >"$STATE_DIR/watchdog/ALERT_ACTIVE"
+    return 2
+  fi
+}
+
+if (( ${#problems[@]} == 0 )); then
+  if [[ -f "$STATE" ]] && grep -q '^ALERTING' "$STATE" 2>/dev/null; then
+    send "paper-trading recovered on $(hostname) at $(date -u +%FT%TZ)"
+    say "recovered"
+  fi
+  printf 'OK %s\n' "$now" >"$STATE"
+  rm -f "$STATE_DIR/watchdog/ALERT_ACTIVE"
+  exit 0
+fi
+
+msg="paper-trading alert on $(hostname): ${problems[*]}"
+sig="$(printf '%s\n' "${problems[@]}" | sort | tr '\n' ';')"
+last_sig=""; last_sent=0
+if [[ -f "$STATE" ]]; then
+  last_sig="$(sed -n 's/^ALERTING [0-9]* //p' "$STATE" 2>/dev/null)"
+  last_sent="$(sed -n 's/^ALERTING \([0-9]*\) .*/\1/p' "$STATE" 2>/dev/null)"
+  [[ -n "$last_sent" ]] || last_sent=0
+fi
+if [[ "$sig" == "$last_sig" ]] && (( now - last_sent < REPEAT )); then
+  say "still failing, not re-alerting yet: $msg"
+  exit 1
+fi
+send "$msg"
+say "ALERT $msg"
+printf 'ALERTING %s %s\n' "$now" "$sig" >"$STATE"
+printf '%s\n' "$msg" >"$STATE_DIR/watchdog/ALERT_ACTIVE"
+exit 1

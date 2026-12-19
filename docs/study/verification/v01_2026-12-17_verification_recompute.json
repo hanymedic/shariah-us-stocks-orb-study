@@ -1,0 +1,1063 @@
+{
+ "holdout_start": "2025-12-12",
+ "sessions_total": 1254,
+ "duplicate_sessions": 0,
+ "books_seen": [
+  "B",
+  "V0",
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "V5",
+  "V6a",
+  "V6b"
+ ],
+ "windows": {
+  "dev": {
+   "sessions": 1003,
+   "first": "2021-12-14",
+   "last": "2025-12-11",
+   "day_level_counts": {
+    "ambiguous": 1211,
+    "no_quote_exits": 2494,
+    "no_bid_exits": 817,
+    "quote_defect_exits": 843
+   },
+   "books": {
+    "B": {
+     "sessions": 1003,
+     "total_pnl": -158361.04467802017,
+     "total_pnl_2x_slippage": -216810.2594560402,
+     "trade_records": 9909,
+     "entries": 7401,
+     "win_rate_entries_pct": 35.14389947304418,
+     "win_rate_records_pct": 41.295791704511046,
+     "profit_factor_entries": 0.7444768451762934,
+     "max_drawdown_usd": 161229.2319678202,
+     "max_drawdown_pct_of_peak": 158.51772489590164,
+     "sharpe": -4.7867104266053415,
+     "daily_mean": -157.88738253042888,
+     "daily_sd": 523.6131440188498,
+     "worst_day": {
+      "day": "2025-04-10",
+      "pnl": -2060.336309999994
+     },
+     "worst_month": {
+      "month": "2022-05",
+      "pnl": -8377.000690639994
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -58566.50386946007,
+      "2023": -20638.69745490003,
+      "2024": -35868.86932077995,
+      "2025": -43286.97403288009
+     },
+     "gross": -87930.00990000018,
+     "commission": 11981.82,
+     "slippage": 58449.21477802,
+     "breakeven_slippage_multiple": -1.7093784797528593,
+     "pnl_identity_max_abs_err": 5.684341886080802e-14,
+     "ambiguous_records": 292,
+     "no_quote_records": 55,
+     "fill_sources": {
+      "open": 420,
+      "bid": 4678,
+      "target": 1440,
+      "target_gap": 94,
+      "None": 3208,
+      "level": 69
+     },
+     "exit_kinds": {
+      "stop": 5142,
+      "target": 1534,
+      "b_runner_ema9": 1442,
+      "time": 1683,
+      "breakeven runner": 25,
+      "quote-defect": 81,
+      "daily-stop": 2
+     },
+     "profitable": false
+    },
+    "V0": {
+     "sessions": 1003,
+     "total_pnl": -157157.30768346004,
+     "total_pnl_2x_slippage": -218668.51266692005,
+     "trade_records": 7750,
+     "entries": 7750,
+     "win_rate_entries_pct": 35.277419354838706,
+     "win_rate_records_pct": 35.277419354838706,
+     "profit_factor_entries": 0.7592190011019859,
+     "max_drawdown_usd": 158293.39737946,
+     "max_drawdown_pct_of_peak": 156.51524382173204,
+     "sharpe": -4.8539043134292825,
+     "daily_mean": -156.68724594562318,
+     "daily_sd": 512.439627506603,
+     "worst_day": {
+      "day": "2025-04-10",
+      "pnl": -1867.6327899999944
+     },
+     "worst_month": {
+      "month": "2022-05",
+      "pnl": -8467.025200539965
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -57641.60682990009,
+      "2023": -19227.721725519965,
+      "2024": -37678.18475031995,
+      "2025": -42609.79437772003
+     },
+     "gross": -82846.28270000005,
+     "commission": 12799.82,
+     "slippage": 61511.204983460004,
+     "breakeven_slippage_multiple": -1.5549378804352592,
+     "pnl_identity_max_abs_err": 2.842170943040401e-14,
+     "ambiguous_records": 160,
+     "no_quote_records": 297,
+     "fill_sources": {
+      "open": 371,
+      "bid": 3953,
+      "target": 1548,
+      "target_gap": 92,
+      "None": 1750,
+      "level": 36
+     },
+     "exit_kinds": {
+      "stop": 4360,
+      "target": 1640,
+      "time": 1698,
+      "quote-defect": 52
+     },
+     "profitable": false
+    },
+    "V1": {
+     "sessions": 1003,
+     "total_pnl": -101349.33699074005,
+     "total_pnl_2x_slippage": -142321.47768148006,
+     "trade_records": 5160,
+     "entries": 5160,
+     "win_rate_entries_pct": 34.57364341085271,
+     "win_rate_records_pct": 34.57364341085271,
+     "profit_factor_entries": 0.7712497628122251,
+     "max_drawdown_usd": 103002.29840017999,
+     "max_drawdown_pct_of_peak": 102.16916937550266,
+     "sharpe": -3.991976972131129,
+     "daily_mean": -101.04619839555339,
+     "daily_sd": 401.82062233751736,
+     "worst_day": {
+      "day": "2022-01-24",
+      "pnl": -1462.0919960000003
+     },
+     "worst_month": {
+      "month": "2022-03",
+      "pnl": -5341.458379600004
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -30674.308090239883,
+      "2023": -17256.132472979996,
+      "2024": -30421.96836400004,
+      "2025": -22996.928063520085
+     },
+     "gross": -52079.84630000005,
+     "commission": 8297.35,
+     "slippage": 40972.14069074,
+     "breakeven_slippage_multiple": -1.4736158590230979,
+     "pnl_identity_max_abs_err": 2.842170943040401e-14,
+     "ambiguous_records": 120,
+     "no_quote_records": 224,
+     "fill_sources": {
+      "bid": 2707,
+      "target": 1086,
+      "None": 1031,
+      "level": 48,
+      "open": 221,
+      "target_gap": 67
+     },
+     "exit_kinds": {
+      "stop": 2976,
+      "target": 1153,
+      "time": 995,
+      "quote-defect": 36
+     },
+     "profitable": false
+    },
+    "V2": {
+     "sessions": 1003,
+     "total_pnl": -105028.94337242002,
+     "total_pnl_2x_slippage": -147013.87884484004,
+     "trade_records": 5285,
+     "entries": 5285,
+     "win_rate_entries_pct": 45.33585619678335,
+     "win_rate_records_pct": 45.33585619678335,
+     "profit_factor_entries": 0.8117192795897996,
+     "max_drawdown_usd": 107188.10452241999,
+     "max_drawdown_pct_of_peak": 104.92265531138807,
+     "sharpe": -2.785001374826674,
+     "daily_mean": -104.71479897549354,
+     "daily_sd": 596.8743552836187,
+     "worst_day": {
+      "day": "2025-04-10",
+      "pnl": -2042.857962999999
+     },
+     "worst_month": {
+      "month": "2022-06",
+      "pnl": -9026.498711999999
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -50341.40934963994,
+      "2023": -12192.03477931999,
+      "2024": -18928.531375839997,
+      "2025": -23566.967867620097
+     },
+     "gross": -54125.45790000003,
+     "commission": 8918.550000000001,
+     "slippage": 41984.93547242,
+     "breakeven_slippage_multiple": -1.501586394991932,
+     "pnl_identity_max_abs_err": 1.1368683772161603e-13,
+     "ambiguous_records": 9,
+     "no_quote_records": 1249,
+     "fill_sources": {
+      "open": 184,
+      "target": 1474,
+      "bid": 932,
+      "target_gap": 75,
+      "None": 1755,
+      "level": 865
+     },
+     "exit_kinds": {
+      "stop": 1981,
+      "target": 1549,
+      "time": 1574,
+      "quote-defect": 181
+     },
+     "profitable": false
+    },
+    "V3": {
+     "sessions": 1003,
+     "total_pnl": -103610.03043414008,
+     "total_pnl_2x_slippage": -143216.93156828007,
+     "trade_records": 5001,
+     "entries": 5001,
+     "win_rate_entries_pct": 28.754249150169965,
+     "win_rate_records_pct": 28.754249150169965,
+     "profit_factor_entries": 0.7781113374659222,
+     "max_drawdown_usd": 108419.86881194008,
+     "max_drawdown_pct_of_peak": 104.84090766396363,
+     "sharpe": -2.66684924047732,
+     "daily_mean": -103.30013004400806,
+     "daily_sd": 614.897423556256,
+     "worst_day": {
+      "day": "2022-07-18",
+      "pnl": -1686.6749099999968
+     },
+     "worst_month": {
+      "month": "2022-12",
+      "pnl": -8335.946302460025
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -38418.994437680085,
+      "2023": -12426.538544819981,
+      "2024": -22298.09341071999,
+      "2025": -30466.404040919988
+     },
+     "gross": -55688.02930000007,
+     "commission": 8315.1,
+     "slippage": 39606.901134140004,
+     "breakeven_slippage_multiple": -1.6159590239901707,
+     "pnl_identity_max_abs_err": 2.2737367544323206e-13,
+     "ambiguous_records": 122,
+     "no_quote_records": 78,
+     "fill_sources": {
+      "open": 238,
+      "bid": 2872,
+      "None": 1859,
+      "level": 32
+     },
+     "exit_kinds": {
+      "stop": 3142,
+      "time": 1813,
+      "quote-defect": 46
+     },
+     "profitable": false
+    },
+    "V4": {
+     "sessions": 1003,
+     "total_pnl": -41895.704590300076,
+     "total_pnl_2x_slippage": -62304.390680600074,
+     "trade_records": 2574,
+     "entries": 2574,
+     "win_rate_entries_pct": 41.72494172494173,
+     "win_rate_records_pct": 41.72494172494173,
+     "profit_factor_entries": 0.8802451549592942,
+     "max_drawdown_usd": 46978.93184936022,
+     "max_drawdown_pct_of_peak": 46.81978808231859,
+     "sharpe": -1.0578791883952352,
+     "daily_mean": -41.770393410069865,
+     "daily_sd": 626.8054481496434,
+     "worst_day": {
+      "day": "2022-11-01",
+      "pnl": -2069.7784909999973
+     },
+     "worst_month": {
+      "month": "2025-08",
+      "pnl": -7153.1483580000095
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -27470.320248439963,
+      "2023": -1821.216281780002,
+      "2024": -7990.4527104200315,
+      "2025": -4613.715349660079
+     },
+     "gross": -17339.808500000072,
+     "commission": 4147.21,
+     "slippage": 20408.6860903,
+     "breakeven_slippage_multiple": -1.0528369344762762,
+     "pnl_identity_max_abs_err": 4.547473508864641e-13,
+     "ambiguous_records": 1,
+     "no_quote_records": 869,
+     "fill_sources": {
+      "bid": 218,
+      "None": 1676,
+      "level": 594,
+      "open": 86
+     },
+     "exit_kinds": {
+      "stop": 898,
+      "time": 1401,
+      "quote-defect": 275
+     },
+     "profitable": false
+    },
+    "V5": {
+     "sessions": 1003,
+     "total_pnl": -158752.76143158006,
+     "total_pnl_2x_slippage": -220223.54076316007,
+     "trade_records": 7745,
+     "entries": 7745,
+     "win_rate_entries_pct": 35.171078114912845,
+     "win_rate_records_pct": 35.171078114912845,
+     "profit_factor_entries": 0.7568163237254891,
+     "max_drawdown_usd": 159992.13154538,
+     "max_drawdown_pct_of_peak": 158.19719823142444,
+     "sharpe": -4.886945674006605,
+     "daily_mean": -158.27792764863415,
+     "daily_sd": 514.1420378168021,
+     "worst_day": {
+      "day": "2025-04-10",
+      "pnl": -1867.6327899999944
+     },
+     "worst_month": {
+      "month": "2024-07",
+      "pnl": -8308.311521640027
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -57206.496851100084,
+      "2023": -19449.565119519968,
+      "2024": -38096.968167319974,
+      "2025": -43999.73129364004
+     },
+     "gross": -84526.52210000006,
+     "commission": 12755.460000000001,
+     "slippage": 61470.77933158,
+     "breakeven_slippage_multiple": -1.5825727794217572,
+     "pnl_identity_max_abs_err": 2.842170943040401e-14,
+     "ambiguous_records": 162,
+     "no_quote_records": 295,
+     "fill_sources": {
+      "open": 360,
+      "bid": 3964,
+      "target": 1546,
+      "target_gap": 92,
+      "None": 1749,
+      "level": 34
+     },
+     "exit_kinds": {
+      "stop": 4358,
+      "target": 1638,
+      "time": 1699,
+      "quote-defect": 50
+     },
+     "profitable": false
+    },
+    "V6a": {
+     "sessions": 1003,
+     "total_pnl": -155336.06524392022,
+     "total_pnl_2x_slippage": -215326.9600878402,
+     "trade_records": 7560,
+     "entries": 7560,
+     "win_rate_entries_pct": 34.973544973544975,
+     "win_rate_records_pct": 34.973544973544975,
+     "profit_factor_entries": 0.756730724603678,
+     "max_drawdown_usd": 157356.0817457803,
+     "max_drawdown_pct_of_peak": 155.41372053501868,
+     "sharpe": -4.777337799705466,
+     "daily_mean": -154.8714508912465,
+     "daily_sd": 514.6188460032107,
+     "worst_day": {
+      "day": "2025-04-10",
+      "pnl": -1891.7479659999954
+     },
+     "worst_month": {
+      "month": "2022-05",
+      "pnl": -9229.17934513998
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -56566.467478520106,
+      "2023": -21051.311980840055,
+      "2024": -36690.213635180044,
+      "2025": -41028.07214938004
+     },
+     "gross": -82888.08040000021,
+     "commission": 12457.09,
+     "slippage": 59990.89484392,
+     "breakeven_slippage_multiple": -1.5893273578942675,
+     "pnl_identity_max_abs_err": 2.2737367544323206e-13,
+     "ambiguous_records": 156,
+     "no_quote_records": 110,
+     "fill_sources": {
+      "open": 1173,
+      "bid": 4599,
+      "None": 1742,
+      "level": 46
+     },
+     "exit_kinds": {
+      "stop": 4264,
+      "floor": 1554,
+      "time": 1678,
+      "quote-defect": 64
+     },
+     "profitable": false
+    },
+    "V6b": {
+     "sessions": 1003,
+     "total_pnl": -240999.17901828015,
+     "total_pnl_2x_slippage": -330928.55943656014,
+     "trade_records": 11335,
+     "entries": 11335,
+     "win_rate_entries_pct": 44.92280546978385,
+     "win_rate_records_pct": 44.92280546978385,
+     "profit_factor_entries": 0.6990579065072327,
+     "max_drawdown_usd": 241324.51332228017,
+     "max_drawdown_pct_of_peak": 240.54194785041304,
+     "sharpe": -7.445805554527204,
+     "daily_mean": -240.27834398632118,
+     "daily_sd": 512.275056580581,
+     "worst_day": {
+      "day": "2025-04-09",
+      "pnl": -2097.5003174000117
+     },
+     "worst_month": {
+      "month": "2025-04",
+      "pnl": -11236.332559900022
+     },
+     "by_year": {
+      "2021": 0.0,
+      "2022": -85944.6910059801,
+      "2023": -38403.73923386013,
+      "2024": -52987.60712503993,
+      "2025": -63663.14165340001
+     },
+     "gross": -132599.96860000017,
+     "commission": 18469.83,
+     "slippage": 89929.38041828001,
+     "breakeven_slippage_multiple": -1.679871449100878,
+     "pnl_identity_max_abs_err": 2.2737367544323206e-13,
+     "ambiguous_records": 189,
+     "no_quote_records": 134,
+     "fill_sources": {
+      "open": 2889,
+      "bid": 6786,
+      "None": 1584,
+      "level": 76
+     },
+     "exit_kinds": {
+      "stop": 5304,
+      "floor": 4447,
+      "time": 1524,
+      "quote-defect": 58,
+      "daily-stop": 2
+     },
+     "profitable": false
+    }
+   }
+  },
+  "holdout": {
+   "sessions": 251,
+   "first": "2025-12-12",
+   "last": "2026-12-11",
+   "day_level_counts": {
+    "ambiguous": 530,
+    "no_quote_exits": 8369,
+    "no_bid_exits": 3602,
+    "quote_defect_exits": 3828
+   },
+   "books": {
+    "B": {
+     "sessions": 251,
+     "total_pnl": -49763.03614278006,
+     "total_pnl_2x_slippage": -66924.60618556006,
+     "trade_records": 2960,
+     "entries": 2191,
+     "win_rate_entries_pct": 34.09402099497946,
+     "win_rate_records_pct": 40.0,
+     "profit_factor_entries": 0.7311105144974546,
+     "max_drawdown_usd": 49876.65116677999,
+     "max_drawdown_pct_of_peak": 49.82004810716623,
+     "sharpe": -5.531324813254469,
+     "daily_mean": -198.25910813856598,
+     "daily_sd": 568.989505766682,
+     "worst_day": {
+      "day": "2026-10-30",
+      "pnl": -2019.2361460000038
+     },
+     "worst_month": {
+      "month": "2026-10",
+      "pnl": -8948.497081960033
+     },
+     "by_year": {
+      "2025": -4469.832918880004,
+      "2026": -45293.20322390007
+     },
+     "gross": -30060.24610000006,
+     "commission": 2541.2200000000003,
+     "slippage": 17161.57004278,
+     "breakeven_slippage_multiple": -1.89967852700725,
+     "pnl_identity_max_abs_err": 5.684341886080802e-14,
+     "ambiguous_records": 107,
+     "no_quote_records": 428,
+     "fill_sources": {
+      "level": 1357,
+      "target": 467,
+      "None": 863,
+      "bid": 221,
+      "open": 46,
+      "target_gap": 6
+     },
+     "exit_kinds": {
+      "stop": 1602,
+      "target": 473,
+      "quote-defect": 654,
+      "b_runner_ema9": 205,
+      "breakeven runner": 22,
+      "time": 4
+     },
+     "profitable": false
+    },
+    "V0": {
+     "sessions": 251,
+     "total_pnl": -53350.87965452005,
+     "total_pnl_2x_slippage": -72396.01190904007,
+     "trade_records": 2407,
+     "entries": 2407,
+     "win_rate_entries_pct": 33.527212297465724,
+     "win_rate_records_pct": 33.527212297465724,
+     "profit_factor_entries": 0.7433551623942642,
+     "max_drawdown_usd": 53672.85161852006,
+     "max_drawdown_pct_of_peak": 53.580338436661854,
+     "sharpe": -5.830124610675203,
+     "daily_mean": -212.55330539649424,
+     "daily_sd": 578.7490566436708,
+     "worst_day": {
+      "day": "2026-10-30",
+      "pnl": -2017.6330430000016
+     },
+     "worst_month": {
+      "month": "2026-10",
+      "pnl": -8986.12665756
+     },
+     "by_year": {
+      "2025": -4111.944483599992,
+      "2026": -49238.935170920064
+     },
+     "gross": -31589.107400000055,
+     "commission": 2716.64,
+     "slippage": 19045.132254520002,
+     "breakeven_slippage_multiple": -1.8012869084623047,
+     "pnl_identity_max_abs_err": 2.842170943040401e-14,
+     "ambiguous_records": 73,
+     "no_quote_records": 1796,
+     "fill_sources": {
+      "level": 1248,
+      "target": 524,
+      "None": 423,
+      "bid": 160,
+      "open": 43,
+      "target_gap": 9
+     },
+     "exit_kinds": {
+      "stop": 1451,
+      "target": 533,
+      "quote-defect": 420,
+      "time": 3
+     },
+     "profitable": false
+    },
+    "V1": {
+     "sessions": 251,
+     "total_pnl": -30455.539521000006,
+     "total_pnl_2x_slippage": -41944.64404200001,
+     "trade_records": 1449,
+     "entries": 1449,
+     "win_rate_entries_pct": 32.91925465838509,
+     "win_rate_records_pct": 32.91925465838509,
+     "profit_factor_entries": 0.7623609215712658,
+     "max_drawdown_usd": 30714.49876800002,
+     "max_drawdown_pct_of_peak": 30.635166172362865,
+     "sharpe": -4.782572280785785,
+     "daily_mean": -121.33681084063747,
+     "daily_sd": 402.7460632242875,
+     "worst_day": {
+      "day": "2026-12-03",
+      "pnl": -1156.4451360000112
+     },
+     "worst_month": {
+      "month": "2026-01",
+      "pnl": -5221.333589400002
+     },
+     "by_year": {
+      "2025": -2585.2889234599975,
+      "2026": -27870.250597539994
+     },
+     "gross": -17259.975000000006,
+     "commission": 1706.46,
+     "slippage": 11489.104521000001,
+     "breakeven_slippage_multiple": -1.6508192579615582,
+     "pnl_identity_max_abs_err": 2.842170943040401e-14,
+     "ambiguous_records": 59,
+     "no_quote_records": 1026,
+     "fill_sources": {
+      "level": 746,
+      "target": 345,
+      "None": 201,
+      "bid": 127,
+      "open": 23,
+      "target_gap": 7
+     },
+     "exit_kinds": {
+      "stop": 896,
+      "target": 352,
+      "quote-defect": 199,
+      "time": 2
+     },
+     "profitable": false
+    },
+    "V2": {
+     "sessions": 251,
+     "total_pnl": -26500.781684780013,
+     "total_pnl_2x_slippage": -38793.607269560016,
+     "trade_records": 1551,
+     "entries": 1551,
+     "win_rate_entries_pct": 48.484848484848484,
+     "win_rate_records_pct": 48.484848484848484,
+     "profit_factor_entries": 0.8495955683457449,
+     "max_drawdown_usd": 26968.16660377993,
+     "max_drawdown_pct_of_peak": 26.96816660377993,
+     "sharpe": -2.4068829959480236,
+     "daily_mean": -105.58080352501997,
+     "daily_sd": 696.3542884797718,
+     "worst_day": {
+      "day": "2026-11-05",
+      "pnl": -2015.5611749999964
+     },
+     "worst_month": {
+      "month": "2026-01",
+      "pnl": -5080.995843240014
+     },
+     "by_year": {
+      "2025": -3892.231996319993,
+      "2026": -22608.549688460025
+     },
+     "gross": -12482.056100000014,
+     "commission": 1725.9,
+     "slippage": 12292.825584780001,
+     "breakeven_slippage_multiple": -1.15579253947857,
+     "pnl_identity_max_abs_err": 2.2737367544323206e-13,
+     "ambiguous_records": 0,
+     "no_quote_records": 1093,
+     "fill_sources": {
+      "level": 524,
+      "target": 513,
+      "None": 441,
+      "bid": 42,
+      "open": 22,
+      "target_gap": 9
+     },
+     "exit_kinds": {
+      "stop": 588,
+      "target": 522,
+      "quote-defect": 437,
+      "time": 4
+     },
+     "profitable": false
+    },
+    "V3": {
+     "sessions": 251,
+     "total_pnl": -31281.913219920072,
+     "total_pnl_2x_slippage": -42471.646039840074,
+     "trade_records": 1418,
+     "entries": 1418,
+     "win_rate_entries_pct": 26.586741889985895,
+     "win_rate_records_pct": 26.586741889985895,
+     "profit_factor_entries": 0.7701054933533902,
+     "max_drawdown_usd": 31918.572553120073,
+     "max_drawdown_pct_of_peak": 31.877138395248934,
+     "sharpe": -3.0062980170046627,
+     "daily_mean": -124.62913633434292,
+     "daily_sd": 658.0938396426264,
+     "worst_day": {
+      "day": "2026-06-17",
+      "pnl": -1769.7577539999995
+     },
+     "worst_month": {
+      "month": "2026-10",
+      "pnl": -7899.104199600011
+     },
+     "by_year": {
+      "2025": -3875.617487719983,
+      "2026": -27406.29573220007
+     },
+     "gross": -18472.460400000073,
+     "commission": 1619.72,
+     "slippage": 11189.73281992,
+     "breakeven_slippage_multiple": -1.7955907190412899,
+     "pnl_identity_max_abs_err": 2.2737367544323206e-13,
+     "ambiguous_records": 52,
+     "no_quote_records": 1274,
+     "fill_sources": {
+      "level": 810,
+      "None": 468,
+      "bid": 115,
+      "open": 25
+     },
+     "exit_kinds": {
+      "stop": 950,
+      "quote-defect": 464,
+      "time": 4
+     },
+     "profitable": false
+    },
+    "V4": {
+     "sessions": 251,
+     "total_pnl": -10894.159011920023,
+     "total_pnl_2x_slippage": -16255.337623840021,
+     "trade_records": 678,
+     "entries": 678,
+     "win_rate_entries_pct": 45.13274336283185,
+     "win_rate_records_pct": 45.13274336283185,
+     "profit_factor_entries": 0.894623677420038,
+     "max_drawdown_usd": 12039.096760679968,
+     "max_drawdown_pct_of_peak": 12.025599925063815,
+     "sharpe": -1.0243483980970043,
+     "daily_mean": -43.4030239518726,
+     "daily_sd": 672.62432042556,
+     "worst_day": {
+      "day": "2026-07-20",
+      "pnl": -1925.8478680000035
+     },
+     "worst_month": {
+      "month": "2026-01",
+      "pnl": -4008.444211700009
+     },
+     "by_year": {
+      "2025": -2507.8177841200004,
+      "2026": -8386.341227800025
+     },
+     "gross": -4722.3204000000205,
+     "commission": 810.66,
+     "slippage": 5361.178611920001,
+     "breakeven_slippage_multiple": -1.0320455259032104,
+     "pnl_identity_max_abs_err": 2.2737367544323206e-13,
+     "ambiguous_records": 0,
+     "no_quote_records": 651,
+     "fill_sources": {
+      "level": 218,
+      "None": 439,
+      "bid": 11,
+      "open": 10
+     },
+     "exit_kinds": {
+      "stop": 239,
+      "quote-defect": 433,
+      "time": 6
+     },
+     "profitable": false
+    },
+    "V5": {
+     "sessions": 251,
+     "total_pnl": -51264.37881828008,
+     "total_pnl_2x_slippage": -70304.12903656007,
+     "trade_records": 2406,
+     "entries": 2406,
+     "win_rate_entries_pct": 33.58270989193682,
+     "win_rate_records_pct": 33.58270989193682,
+     "profit_factor_entries": 0.7525119320169584,
+     "max_drawdown_usd": 51866.83101628009,
+     "max_drawdown_pct_of_peak": 51.77743078086272,
+     "sharpe": -5.6024512629847045,
+     "daily_mean": -204.2405530608768,
+     "daily_sd": 578.7142295411849,
+     "worst_day": {
+      "day": "2026-10-30",
+      "pnl": -2017.6345070000018
+     },
+     "worst_month": {
+      "month": "2026-10",
+      "pnl": -8180.261013560007
+     },
+     "by_year": {
+      "2025": -4111.944963599993,
+      "2026": -47152.43385468009
+     },
+     "gross": -29502.708600000075,
+     "commission": 2721.92,
+     "slippage": 19039.75021828,
+     "breakeven_slippage_multiple": -1.6924921929417602,
+     "pnl_identity_max_abs_err": 2.842170943040401e-14,
+     "ambiguous_records": 77,
+     "no_quote_records": 1793,
+     "fill_sources": {
+      "level": 1240,
+      "target": 530,
+      "None": 419,
+      "bid": 161,
+      "open": 44,
+      "target_gap": 12
+     },
+     "exit_kinds": {
+      "stop": 1445,
+      "target": 542,
+      "quote-defect": 415,
+      "time": 4
+     },
+     "profitable": false
+    },
+    "V6a": {
+     "sessions": 251,
+     "total_pnl": -49213.6031375801,
+     "total_pnl_2x_slippage": -67403.5941751601,
+     "trade_records": 2299,
+     "entries": 2299,
+     "win_rate_entries_pct": 34.101783384080036,
+     "win_rate_records_pct": 34.101783384080036,
+     "profit_factor_entries": 0.7493302511488747,
+     "max_drawdown_usd": 49381.70660558012,
+     "max_drawdown_pct_of_peak": 49.298833556687775,
+     "sharpe": -5.238478805540762,
+     "daily_mean": -196.0701320222315,
+     "daily_sd": 594.1642542981057,
+     "worst_day": {
+      "day": "2026-10-30",
+      "pnl": -2019.845189000003
+     },
+     "worst_month": {
+      "month": "2026-11",
+      "pnl": -7955.474179659985
+     },
+     "by_year": {
+      "2025": -3979.464534399991,
+      "2026": -45234.138603180116
+     },
+     "gross": -28370.592100000104,
+     "commission": 2653.02,
+     "slippage": 18189.99103758,
+     "breakeven_slippage_multiple": -1.7055320168056274,
+     "pnl_identity_max_abs_err": 1.1368683772161603e-13,
+     "ambiguous_records": 69,
+     "no_quote_records": 1706,
+     "fill_sources": {
+      "level": 1283,
+      "open": 302,
+      "None": 426,
+      "bid": 288
+     },
+     "exit_kinds": {
+      "stop": 1372,
+      "floor": 501,
+      "quote-defect": 423,
+      "time": 3
+     },
+     "profitable": false
+    },
+    "V6b": {
+     "sessions": 251,
+     "total_pnl": -73706.68997002002,
+     "total_pnl_2x_slippage": -101717.41004004002,
+     "trade_records": 3540,
+     "entries": 3540,
+     "win_rate_entries_pct": 45.19774011299435,
+     "win_rate_records_pct": 45.19774011299435,
+     "profit_factor_entries": 0.7047725295598751,
+     "max_drawdown_usd": 73706.68997002003,
+     "max_drawdown_pct_of_peak": 73.70668997002004,
+     "sharpe": -8.43875114957571,
+     "daily_mean": -293.65215127498016,
+     "daily_sd": 552.4020441852556,
+     "worst_day": {
+      "day": "2026-10-29",
+      "pnl": -2145.429456000006
+     },
+     "worst_month": {
+      "month": "2026-06",
+      "pnl": -10237.785178180044
+     },
+     "by_year": {
+      "2025": -2541.719859479983,
+      "2026": -71164.97011054007
+     },
+     "gross": -41638.58990000002,
+     "commission": 4057.38,
+     "slippage": 28010.72007002,
+     "breakeven_slippage_multiple": -1.6313743376025744,
+     "pnl_identity_max_abs_err": 1.1368683772161603e-13,
+     "ambiguous_records": 93,
+     "no_quote_records": 2204,
+     "fill_sources": {
+      "level": 1821,
+      "open": 795,
+      "None": 384,
+      "bid": 540
+     },
+     "exit_kinds": {
+      "floor": 1440,
+      "stop": 1716,
+      "quote-defect": 383,
+      "time": 1
+     },
+     "profitable": false
+    }
+   }
+  }
+ },
+ "compound": {
+  "sessions": 1254,
+  "first": "2021-12-14",
+  "last": "2026-12-11",
+  "books": {
+   "V0": {
+    "start": 100000.0,
+    "end_stored": 12323.504770680005,
+    "end_rebuilt": 12323.504770680005,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 21061.57618870002,
+    "dev_return_pct": -78.93842381129998,
+    "holdout_return_pct": -41.48821218189821,
+    "min_equity": 12315.914931680005,
+    "trades": 10150,
+    "days_mismatch_vs_shards": 0
+   },
+   "V1": {
+    "start": 100000.0,
+    "end_stored": 26737.817746140056,
+    "end_rebuilt": 26737.817746140056,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 36033.64607340004,
+    "dev_return_pct": -63.96635392659995,
+    "holdout_return_pct": -25.79763454501527,
+    "min_equity": 26737.817746140056,
+    "trades": 6609,
+    "days_mismatch_vs_shards": 0
+   },
+   "V2": {
+    "start": 100000.0,
+    "end_stored": 26354.211456460067,
+    "end_rebuilt": 26354.211456460067,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 34482.497026540055,
+    "dev_return_pct": -65.51750297345995,
+    "holdout_return_pct": -23.572206977423683,
+    "min_equity": 26261.443021460065,
+    "trades": 6836,
+    "days_mismatch_vs_shards": 0
+   },
+   "V3": {
+    "start": 100000.0,
+    "end_stored": 25471.988944619865,
+    "end_rebuilt": 25471.988944619865,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 34980.194925019896,
+    "dev_return_pct": -65.01980507498011,
+    "holdout_return_pct": -27.18168380931234,
+    "min_equity": 25361.028329919864,
+    "trades": 6419,
+    "days_mismatch_vs_shards": 0
+   },
+   "V4": {
+    "start": 100000.0,
+    "end_stored": 57537.2418665401,
+    "end_rebuilt": 57537.2418665401,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 64428.24314442007,
+    "dev_return_pct": -35.57175685557993,
+    "holdout_return_pct": -10.695621891215234,
+    "min_equity": 56974.9738159401,
+    "trades": 3252,
+    "days_mismatch_vs_shards": 0
+   },
+   "V5": {
+    "start": 100000.0,
+    "end_stored": 12427.356773499889,
+    "end_rebuilt": 12427.356773499889,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 20777.909187879886,
+    "dev_return_pct": -79.22209081212011,
+    "holdout_return_pct": -40.18957027327379,
+    "min_equity": 12421.199258499888,
+    "trades": 10146,
+    "days_mismatch_vs_shards": 0
+   },
+   "V6a": {
+    "start": 100000.0,
+    "end_stored": 12849.821888020013,
+    "end_rebuilt": 12849.821888020013,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 21231.334114880032,
+    "dev_return_pct": -78.76866588511997,
+    "holdout_return_pct": -39.477086939090725,
+    "min_equity": 12849.821888020013,
+    "trades": 9867,
+    "days_mismatch_vs_shards": 0
+   },
+   "V6b": {
+    "start": 100000.0,
+    "end_stored": 4763.4602096598865,
+    "end_rebuilt": 4763.4602096598865,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 9259.490338759886,
+    "dev_return_pct": -90.74050966124011,
+    "holdout_return_pct": -48.555913604443035,
+    "min_equity": 4763.4602096598865,
+    "trades": 14839,
+    "days_mismatch_vs_shards": 0
+   },
+   "B": {
+    "start": 100000.0,
+    "end_stored": 12412.621110499857,
+    "end_rebuilt": 12412.621110499857,
+    "path_len": 1255,
+    "max_path_err": 0.0,
+    "equity_at_holdout_start": 20360.647326239872,
+    "dev_return_pct": -79.63935267376013,
+    "holdout_return_pct": -39.03621573709477,
+    "min_equity": 12412.621110499857,
+    "trades": 12865,
+    "days_mismatch_vs_shards": 0
+   }
+  }
+ }
+}

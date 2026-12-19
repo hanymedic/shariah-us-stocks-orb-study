@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Runs before the engine, the session tasks and the pull. Exit 78 = configuration
+# problem, which systemd will not retry.
+set -Eeuo pipefail
+
+APP_DIR="${APP_DIR:-/opt/paper-trading}"
+PT_HOME="${PT_HOME:-/var/lib/paper-trading/current}"
+MIN_MAJOR=3
+MIN_MINOR=10
+
+die() { printf 'preflight: %s\n' "$*" >&2; exit 78; }
+say() { printf 'preflight: %s\n' "$*" >&2; }
+
+PY="$APP_DIR/.venv/bin/python"
+[[ -x "$PY" ]] || die "no venv interpreter at $PY"
+
+read -r PYMAJ PYMIN <<<"$("$PY" -c 'import sys;print(sys.version_info[0], sys.version_info[1])')"
+if (( PYMAJ < MIN_MAJOR )) || { (( PYMAJ == MIN_MAJOR )) && (( PYMIN < MIN_MINOR )); }; then
+  die "python $PYMAJ.$PYMIN is below the engine's floor of ${MIN_MAJOR}.${MIN_MINOR}"
+fi
+say "python $PYMAJ.$PYMIN"
+
+[[ -d "$PT_HOME" ]] || die "PT_HOME $PT_HOME missing"
+[[ -f "$PT_HOME/config.json" ]] || die "no config.json in $PT_HOME"
+touch "$PT_HOME/.preflight" 2>/dev/null || die "PT_HOME not writable by $(id -un)"
+rm -f "$PT_HOME/.preflight"
+
+missing=0
+for f in creds_a.json; do
+  p="$PT_HOME/$f"
+  if [[ ! -r "$p" ]]; then say "MISSING credential $p"; missing=1; continue; fi
+  mode="$(stat -Lc '%a' "$p")"
+  (( (8#$mode & 8#077) != 0 )) && { say "credential $f mode $mode is too wide"; missing=1; }
+  if grep -q 'PLACEHOLDER' "$p" 2>/dev/null; then say "credential $f is still a placeholder"; missing=1; fi
+  "$PY" - "$p" <<'PYCHK' || { say "credential $f is not usable JSON"; missing=1; }
+import json,sys
+d=json.load(open(sys.argv[1]))
+assert (d.get("key_id") or d.get("username")), "no key id"
+assert (d.get("secret") or d.get("password")), "no secret"
+PYCHK
+done
+for f in creds_b.json creds_data.json; do
+  [[ -r "$PT_HOME/$f" ]] || say "note: $f not present (needed for the live session, not for the pull)"
+done
+(( missing == 0 )) || die "credentials are not ready; put them in /etc/paper-trading/ and restart"
+
+if command -v timedatectl >/dev/null 2>&1; then
+  sync="$(timedatectl show -p NTPSynchronized --value 2>/dev/null || echo unknown)"
+  [[ "$sync" == "yes" ]] || say "WARNING: clock not synchronized (NTPSynchronized=$sync)"
+fi
+say "preflight passed"

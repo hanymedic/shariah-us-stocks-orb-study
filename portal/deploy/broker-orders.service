@@ -1,0 +1,19 @@
+[Unit]
+Description=Read the broker's resting OCO legs for the paper desk portal
+Documentation=file:/opt/paper-trading/portal/README.md
+# Reads the broker and writes one small file. The portal only reads that file, so the portal itself
+# holds no credential and makes no network call.
+
+[Service]
+Type=oneshot
+User=paperdesk
+Group=paperdesk
+# name -> {key_id, secret, base}. Keep it 0600 and owned by paperdesk: it holds the paper keys.
+Environment=BROKER_ACCOUNTS=/etc/paper-trading/broker-accounts.json
+Environment=BROKER_OUT=/var/lib/paperdesk/portal_series/broker_orders.json
+ExecStart=/usr/bin/python3 /opt/paper-trading/portal/broker_orders.py --accounts ${BROKER_ACCOUNTS} --out ${BROKER_OUT}
+StateDirectory=paperdesk
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes

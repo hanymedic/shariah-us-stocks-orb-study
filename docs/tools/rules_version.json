@@ -1,0 +1,781 @@
+{
+ "version": "v1.6",
+ "hash": "947f44a823078879",
+ "engine_sha": "053263b74c1fe98c52bae4f3d86dbfeb97b0edc02995ef22b1275102157692f4",
+ "history": [
+  {
+   "version": "v1.0",
+   "at": "2026-12-11 13:38:30 ET",
+   "engine_sha": "62d69c315052f996fb384ebc08b62d734205f95640cc7c6c636a32f960adb8a1",
+   "what": "First version on the page: the full rules set as it stands."
+  },
+  {
+   "version": "v1.1",
+   "at": "2026-12-11 13:40:04 ET",
+   "engine_sha": "62d69c315052f996fb384ebc08b62d734205f95640cc7c6c636a32f960adb8a1",
+   "what": "Changed: rules. Latest change entry 13:34:05 ET - AVGO removed from the no-re-entry list."
+  },
+  {
+   "version": "v1.2",
+   "at": "2026-12-11 13:40:21 ET",
+   "engine_sha": "62d69c315052f996fb384ebc08b62d734205f95640cc7c6c636a32f960adb8a1",
+   "what": "Changed: deviations. Latest change entry 13:34:05 ET - AVGO removed from the no-re-entry list."
+  },
+  {
+   "version": "v1.3",
+   "at": "2026-12-11 13:40:28 ET",
+   "engine_sha": "62d69c315052f996fb384ebc08b62d734205f95640cc7c6c636a32f960adb8a1",
+   "what": "Changed: deviations. Latest change entry 13:34:05 ET - AVGO removed from the no-re-entry list."
+  },
+  {
+   "version": "v1.4",
+   "at": "2026-12-11 16:04:53 ET",
+   "engine_sha": "680913239abc8204aba1cdecf05b519aacac32983fa10afabbb40f6f2f7c621d",
+   "what": "Changed: params, rules, deviations. Latest change entry 13:34:05 ET - AVGO removed from the no-re-entry list."
+  },
+  {
+   "version": "v1.5",
+   "at": "2026-12-11 16:04:58 ET",
+   "engine_sha": "680913239abc8204aba1cdecf05b519aacac32983fa10afabbb40f6f2f7c621d",
+   "what": "Changed: deviations. Latest change entry 13:34:05 ET - AVGO removed from the no-re-entry list."
+  },
+  {
+   "version": "v1.6",
+   "at": "2026-12-11 16:25:32 ET",
+   "engine_sha": "053263b74c1fe98c52bae4f3d86dbfeb97b0edc02995ef22b1275102157692f4",
+   "what": "The five post-close fixes; Part 1 (code now) and Part 2 (Monday, approved, not implemented) separated; Monday's approved configuration, bracket and websocket designs added; deviation 11 amended, 12-14 added."
+  }
+ ],
+ "sections": {
+  "params": [
+   {
+    "name": "Opening range",
+    "value": "09:30-09:35 ET observe only",
+    "source": "spec",
+    "where": "config: opening_range; engine.py:446"
+   },
+   {
+    "name": "Entry window",
+    "value": "09:39-15:30 ET",
+    "source": "spec",
+    "where": "config: entry_window_start / entry_window_end"
+   },
+   {
+    "name": "Stop loss",
+    "value": "0.65% below entry",
+    "source": "spec",
+    "where": "config: stop_loss_pct"
+   },
+   {
+    "name": "Take profit",
+    "value": "1.30% above entry",
+    "source": "spec",
+    "where": "config: take_profit_pct"
+   },
+   {
+    "name": "Position size",
+    "value": "20.0% of current equity per position",
+    "source": "spec",
+    "where": "config: position_pct"
+   },
+   {
+    "name": "Maximum positions",
+    "value": "2",
+    "source": "spec",
+    "where": "config: max_positions"
+   },
+   {
+    "name": "Maximum deployment",
+    "value": "40.0% of equity",
+    "source": "spec",
+    "where": "config: max_invested_pct"
+   },
+   {
+    "name": "Spread cap",
+    "value": "0.30% of the mid, on the live IEX quote",
+    "source": "spec",
+    "where": "config: max_spread_pct"
+   },
+   {
+    "name": "Volume threshold",
+    "value": "1.5x the baseline",
+    "source": "spec",
+    "where": "config: volume_mult"
+   },
+   {
+    "name": "Volume baseline definition",
+    "value": "average volume of the same minute of the day over the prior 20 sessions, IEX on both sides",
+    "source": "spec",
+    "where": "config: vol_ref = same_minute_20d, vol_lookback_days; engine.py:298"
+   },
+   {
+    "name": "EMA period",
+    "value": "9 on one-minute closes",
+    "source": "spec",
+    "where": "config: ema_period, ema_timeframe"
+   },
+   {
+    "name": "Relative-strength benchmark",
+    "value": "QQQ, gain from each stock's own open",
+    "source": "spec",
+    "where": "config: benchmark; engine.py:752"
+   },
+   {
+    "name": "Slippage",
+    "value": "0.02% per execution (modelled and recorded)",
+    "source": "spec",
+    "where": "config: slippage_pct, slippage_model_bps"
+   },
+   {
+    "name": "Commission",
+    "value": "$0.005 per share",
+    "source": "spec",
+    "where": "config: commission_per_share"
+   },
+   {
+    "name": "Flat time",
+    "value": "15:50 ET",
+    "source": "spec",
+    "where": "config: flat_by"
+   },
+   {
+    "name": "Daily stop",
+    "value": "$98,000 equity (2.0% of 100,000)",
+    "source": "spec",
+    "where": "config: daily_stop_pct, start_capital"
+   },
+   {
+    "name": "Starting capital",
+    "value": "$100,000 virtual",
+    "source": "spec",
+    "where": "config: start_capital"
+   },
+   {
+    "name": "Cooldown after any real exit",
+    "value": "30 minutes, measured from the exit time",
+    "source": "engine",
+    "where": "engine.py:926 (state: rule_changes)"
+   },
+   {
+    "name": "Decision clock",
+    "value": "every 5 minutes from 09:25 to 16:05 ET",
+    "source": "engine",
+    "where": "scheduled wakes; not a config value"
+   },
+   {
+    "name": "Data feed",
+    "value": "IEX for quotes, bars and the volume baseline",
+    "source": "engine",
+    "where": "config: data_feed (forced: the free Alpaca plan blocks SIP inside the last 15 minutes)"
+   },
+   {
+    "name": "Cash guard",
+    "value": "98% of available cash, a ceiling on notional",
+    "source": "engine",
+    "where": "engine.py:948"
+   },
+   {
+    "name": "EMA sample",
+    "value": "last 40 one-minute closes",
+    "source": "engine",
+    "where": "engine.py:458"
+   },
+   {
+    "name": "Volume history window",
+    "value": "45 days of one-minute bars, last 20 sessions kept",
+    "source": "engine",
+    "where": "engine.py:308"
+   },
+   {
+    "name": "Fill wait",
+    "value": "10 seconds, then the order is reconciled on the next cycle",
+    "source": "engine",
+    "where": "engine.py:612"
+   },
+   {
+    "name": "Universe",
+    "value": "NVDA, TSLA, AAPL, MSFT, AMZN, META, GOOGL, AVGO, AMD, NFLX",
+    "source": "engine",
+    "where": "config: watchlist, ten NASDAQ-100 names picked for liquidity and range; his spec named the rules, not the tickers"
+   }
+  ],
+  "rules": [
+   {
+    "n": 1,
+    "section": "A",
+    "title": "Session reset",
+    "cond": "On the first cycle of a new date the state file is reset: equity start 100,000, realised 0, no positions, no entries, no halt.",
+    "code": "engine.py:655",
+    "source": "engine",
+    "why": "Needed so one day's state cannot leak into the next. The engine runs every weekday; without this, yesterday's closed trades and halt flag would carry over."
+   },
+   {
+    "n": 2,
+    "section": "A",
+    "title": "Reconcile any order still working",
+    "cond": "Before anything else, every order left pending from the previous cycle is polled. A filled order is written to the fill log and the position or realised P&L is updated; a cancelled, rejected or expired one is dropped.",
+    "code": "engine.py:684",
+    "source": "engine",
+    "why": "A market order can take longer than the 10-second wait. Without reconciliation the account and the engine's own record would disagree after any slow fill."
+   },
+   {
+    "n": 3,
+    "section": "B",
+    "title": "Hard daily stop",
+    "cond": "If account equity is at or below 98,000 (start capital 100,000 minus 2.0%), the day is halted and every open position is sold at the first valid bid. Nothing new is opened for the rest of the session.",
+    "code": "engine.py:733",
+    "source": "spec",
+    "why": "The 98,000 level is his. The mechanism (halt flag in state, liquidation through the same sell path as every other exit, no restart later in the day) is the engine's."
+   },
+   {
+    "n": 4,
+    "section": "B",
+    "title": "Halt blocks all entries",
+    "cond": "The entry block is skipped entirely once the halt flag is set, whatever the signals say.",
+    "code": "engine.py:893",
+    "source": "engine",
+    "why": "His rule stops trading after the stop is hit; the flag is how the code makes that stick across cycles and across a restart."
+   },
+   {
+    "n": 5,
+    "section": "C",
+    "title": "Only completed candles are used",
+    "cond": "A one-minute bar counts only if it finished more than 60 seconds before the check. The engine never reads a forming candle.",
+    "code": "engine.py:416",
+    "source": "engine",
+    "why": "Reading a forming candle would make a signal flicker in and out and would not be reproducible from the log afterwards."
+   },
+   {
+    "n": 6,
+    "section": "C",
+    "title": "Opening range",
+    "cond": "The opening range is the high and the low of the 09:30-09:34 one-minute bars, i.e. the first five minutes. Nothing is traded from it; it is the reference line.",
+    "code": "engine.py:446",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 7,
+    "section": "C",
+    "title": "Condition 1: breakout",
+    "cond": "The last completed candle closed above the opening-range high AND the current ask is also above it. A touch or a wick is not enough.",
+    "code": "engine.py:469",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 8,
+    "section": "C",
+    "title": "Condition 2: above session VWAP",
+    "cond": "The live price is above the session VWAP that Alpaca publishes on the daily bar.",
+    "code": "engine.py:470",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 9,
+    "section": "C",
+    "title": "Condition 3: above EMA 9",
+    "cond": "The live price is above EMA 9 computed on the one-minute closes of the session so far (the last 40 closes).",
+    "code": "engine.py:471",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 10,
+    "section": "C",
+    "title": "Condition 4: green candle",
+    "cond": "The last completed candle closed above its own open.",
+    "code": "engine.py:472",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 11,
+    "section": "C",
+    "title": "Condition 5: volume",
+    "cond": "The last completed candle's volume is at least 1.5x the average volume of the same minute of the day over the prior 20 sessions, IEX on both sides.",
+    "code": "engine.py:473",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 12,
+    "section": "C",
+    "title": "Condition 6: stronger than QQQ",
+    "cond": "The stock's gain from its own open is greater than QQQ's gain from QQQ's open, measured at the same moment.",
+    "code": "engine.py:474",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 13,
+    "section": "C",
+    "title": "Condition 7: spread",
+    "cond": "The bid-ask spread on the live IEX quote is at most 0.30% of the mid.",
+    "code": "engine.py:475",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 14,
+    "section": "C",
+    "title": "All seven at once",
+    "cond": "A stock is a candidate only when all seven hold in the same check. Any one missing and there is no trade; the failing conditions are named in the rejection log.",
+    "code": "engine.py:481",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 15,
+    "section": "C",
+    "title": "Entry window",
+    "cond": "New entries are allowed only while the market is open and the clock is between 09:39 and 15:30 ET. 09:39 is the earliest moment EMA 9 has nine one-minute closes behind it.",
+    "code": "engine.py:768",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 16,
+    "section": "D",
+    "title": "A working order on a symbol being exited",
+    "cond": "If the symbol has a pending sell, the exit is skipped so the engine cannot sell twice. If it has a pending buy, the exit cancels that order, waits for the broker's confirmation, re-reads the position and sells the quantity actually held.",
+    "code": "engine.py:797",
+    "source": "engine",
+    "why": "Before 13:21:40 ET this skipped the symbol entirely, which left the filled part of a partially filled buy with no stop and would have skipped it at the flat time too. The double-sell guard stays; the blind spot does not."
+   },
+   {
+    "n": 17,
+    "section": "D",
+    "title": "Time stop: flat before the close",
+    "cond": "From 15:50 ET every position is sold, regardless of P&L, so nothing is carried overnight.",
+    "code": "engine.py:835",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 18,
+    "section": "D",
+    "title": "Quote validity before a level can trigger",
+    "cond": "Before a stop or a target may fire, the quote is checked: the bid-ask spread must be 0.30% or less, the same cap the entries use. If it is not, the levels are compared against the last trade price instead of the bid, and the refused quote is written to quotes.jsonl with the bid, the ask, the computed spread, the last trade and which level it would have fired.",
+    "code": "engine.py:822",
+    "source": "spec",
+    "why": "This applies his own rule rather than changing it: his specification says an exit is taken at the first VALID bid, and a bid 2.3% below the last trade is not a valid bid. Added at 13:34 after the same defect fired twice, on META at 11:43 and on AVGO at 13:28."
+   },
+   {
+    "n": 19,
+    "section": "D",
+    "title": "Stop loss",
+    "cond": "If the bid is at or below the position's stop (entry minus 0.65%), the position is sold at the first valid bid.",
+    "code": "engine.py:838",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 20,
+    "section": "D",
+    "title": "Take profit",
+    "cond": "If the bid is at or above the position's target (entry plus 1.30%), the position is sold at the first valid bid.",
+    "code": "engine.py:842",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 21,
+    "section": "D",
+    "title": "VWAP trend exit",
+    "cond": "If neither stop nor target has fired and the last trade is below the session VWAP, the position is sold as a trend exit.",
+    "code": "engine.py:849",
+    "source": "engine",
+    "why": "This one is mine, not his. The reasoning: a breakout that falls back under VWAP has failed the premise it was bought on, and holding it to a 0.65% stop gives back more than the idea deserves. It has not fired once today, so it has cost and earned nothing so far. It can be removed in one line."
+   },
+   {
+    "n": 22,
+    "section": "D",
+    "title": "Exits are market orders at the first valid bid",
+    "cond": "Every exit is a market sell, day time in force, no extended hours. The level that triggered the exit and the fill are both logged, with the difference per share.",
+    "code": "engine.py:1247",
+    "source": "spec",
+    "why": "His rule is sell at the bid. The mechanics (market order rather than a limit at the level) are the engine's, so the exit cannot be left unfilled."
+   },
+   {
+    "n": 23,
+    "section": "D",
+    "title": "A stop-out is remembered",
+    "cond": "When a position exits because of its stop, the symbol is written to a stopped list for the rest of the day.",
+    "code": "engine.py:870",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 24,
+    "section": "D",
+    "title": "30-minute cooldown after any real exit",
+    "cond": "A symbol that has just exited, for any reason, cannot be entered again for 30 minutes, measured from the exit time.",
+    "code": "engine.py:926",
+    "source": "engine",
+    "why": "Also mine. It was in force from the open, removed at 12:16:22 at his instruction, and put back at 12:21:00 at his instruction. It has blocked exactly one entry today (NFLX, 11:30:47). It is the only TRADING rule that was removed and reinstated. Section 3 lists every other change: two execution fixes that alter how an exit is taken (partial fills at 13:21:40 and quote validity at 13:34:00), a state change that affects trading (AVGO removed from the no-re-entry list at 13:34:05), and the rest reporting, measurement or safety."
+   },
+   {
+    "n": 25,
+    "section": "E",
+    "title": "A passed-over signal becomes a shadow trade",
+    "cond": "When a signal passes all seven conditions but both slots are taken, the engine opens a shadow: same notional at current equity, same stop and target derivation, tracked to its own exit. It never touches cash, positions or equity.",
+    "code": "engine.py:1202",
+    "source": "engine",
+    "why": "He asked for this measurement after the open, to answer whether the two-position cap cost or saved money. The accounting choice (shadow P&L kept entirely outside the account) is the engine's."
+   },
+   {
+    "n": 26,
+    "section": "E",
+    "title": "One open shadow per stock",
+    "cond": "A stock that already has an open shadow does not get a second one while the signal persists.",
+    "code": "engine.py:1209",
+    "source": "engine",
+    "why": "Without it, a signal that stays alive for twenty minutes would open four shadows and overstate the effect of the cap."
+   },
+   {
+    "n": 27,
+    "section": "E",
+    "title": "A shadow is never opened inside a cooldown",
+    "cond": "If the symbol exited in the last 30 minutes, no shadow is created for it either: the real account could not have taken that trade, so it is not a valid counterfactual.",
+    "code": "engine.py:1213",
+    "source": "engine",
+    "why": "Added at 13:07 ET after the audit. Before that the slot check ran first, so a cooldown-blocked signal could still open a shadow and overstate what the cap cost."
+   },
+   {
+    "n": 28,
+    "section": "E",
+    "title": "Shadow exits",
+    "cond": "A shadow closes at the bid when it hits its stop, hits its target, or reaches the 15:50 flat time, and is logged separately from real trades.",
+    "code": "engine.py:880",
+    "source": "engine",
+    "why": "Same exit rules as the real book, so the comparison is honest."
+   },
+   {
+    "n": 29,
+    "section": "F",
+    "title": "Skip what is already held",
+    "cond": "A symbol already held, or with an order working, is never entered twice.",
+    "code": "engine.py:901",
+    "source": "engine",
+    "why": "His spec has one position per stock; this is the line that enforces it."
+   },
+   {
+    "n": 30,
+    "section": "F",
+    "title": "No re-entry after a stop",
+    "cond": "A stock that hit its stop today is rejected for the rest of the session, before the seven conditions are even scored.",
+    "code": "engine.py:903",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 31,
+    "section": "F",
+    "title": "Every rejection is logged with the failing condition",
+    "cond": "A stock that fails any condition gets one rejection record per check naming the conditions that failed and the numbers behind them; nothing is silently skipped.",
+    "code": "engine.py:909",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 32,
+    "section": "F",
+    "title": "Priority: strongest versus QQQ",
+    "cond": "Candidates that pass all seven are sorted by the stock's gain from the open minus QQQ's gain, strongest first. The strongest takes a free slot; the rest are logged as passed over.",
+    "code": "engine.py:920",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 33,
+    "section": "F",
+    "title": "Two positions, and what happens when they are full",
+    "cond": "Once two positions are open, further qualifying signals are rejected as slots full and opened as shadow trades instead of real ones.",
+    "code": "engine.py:932",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 34,
+    "section": "F",
+    "title": "Position size",
+    "cond": "Notional is the smallest of: 20% of current equity, 40% of current equity (the deployment cap), and 98% of available cash. Shares are the notional divided by the ask, rounded down to a whole share.",
+    "code": "engine.py:946",
+    "source": "spec",
+    "why": "The 20% and the 40% cap are his. The 98% cash guard is the engine's: it leaves a small buffer so a slightly higher fill cannot overdraw the account."
+   },
+   {
+    "n": 35,
+    "section": "F",
+    "title": "Stop and target are written before the order, from the ask at decision time",
+    "cond": "Stop is the ask at decision time minus 0.65%, target the ask plus 1.30%, both rounded to a cent, computed and logged before the order is submitted. The execution price is not used for the levels: the difference between the ask and the fill is logged on every trade. One exception, decided by him at 13:21 ET: if a buy fills only partially and the remainder is cancelled, the levels are recomputed from the average fill price and the recomputation is logged.",
+    "code": "engine.py:952",
+    "source": "engine",
+    "why": "His rule is a stop and a target defined before every entry; anchoring them is mine. The engine uses the ask it is about to pay rather than the signal candle's close. The cost: the levels sit a few cents away from the fill. On MSFT the stop was 438.66 against a 441.19 fill, where a fill-anchored stop would have been 438.32, and the target 447.27 instead of 446.94."
+   },
+   {
+    "n": 36,
+    "section": "F",
+    "title": "The decision is logged before the order goes out",
+    "cond": "The full record (all seven conditions with their values, the quote, the stop, the target, the size, the reason in Arabic) is appended and hash-chained before the order is submitted.",
+    "code": "engine.py:959",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 37,
+    "section": "F",
+    "title": "Order mechanics",
+    "cond": "Entries are market buys, day time in force, extended hours off, with a client order id that ties the order back to the log.",
+    "code": "engine.py:506",
+    "source": "engine",
+    "why": "A market order guarantees the fill at the first valid price, which is what his rule describes; a limit at the ask could simply not fill."
+   },
+   {
+    "n": 38,
+    "section": "F",
+    "title": "The fill is recorded against both the decision price and the signal price",
+    "cond": "For every fill the engine logs the ask it decided on, the candle close that produced the signal, the fill itself, and the percentage difference between them.",
+    "code": "engine.py:982",
+    "source": "engine",
+    "why": "So the cost of waiting for the next cycle is measured rather than assumed. Today the drift between signal close and fill has been a few cents a share."
+   },
+   {
+    "n": 39,
+    "section": "G",
+    "title": "Commission",
+    "cond": "0.005 dollars per share is recorded on every fill.",
+    "code": "engine.py:970",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 40,
+    "section": "G",
+    "title": "Slippage",
+    "cond": "0.02% per execution is the modelled cost recorded for each fill.",
+    "code": "engine.py:1083",
+    "source": "spec",
+    "why": ""
+   },
+   {
+    "n": 41,
+    "section": "G",
+    "title": "Append-only hash chain",
+    "cond": "Every log line carries the previous head hash and its own: the hash is the first 16 hex characters of sha256(previous head + the record as canonical JSON). Since 13:29:40 ET there is one head across all six log files - decisions, rejections, fills, shadow, system and equity - so every append to any of them advances it. Any edit or deletion of an earlier line breaks the chain.",
+    "code": "engine.py:151",
+    "source": "spec",
+    "why": "His requirement is an append-only hash-chained log. Until 13:29:40 ET each file carried its own chain, so the published head was only the decisions chain and rejection or fill records could be edited without moving it. That is fixed; the window is described in the deviations."
+   }
+  ],
+  "changes": [
+   {
+    "at": "11:34 ET",
+    "what": "Shadow trades added",
+    "why": "signals passed over while both slots were full are tracked separately, to measure what the two-position cap cost or saved; the three signals passed over before the feature existed were rebuilt from the rejection log"
+   },
+   {
+    "at": "12:16:22 ET",
+    "what": "30-minute cooldown removed",
+    "why": "it was an engine choice, not part of his specification"
+   },
+   {
+    "at": "12:21:00 ET",
+    "what": "30-minute cooldown reinstated",
+    "why": "his instruction: finish the day on the rules it started with. No entry was taken or blocked while it was absent"
+   },
+   {
+    "at": "13:07 ET",
+    "what": "Record corrections",
+    "why": "quote times were being labelled New York while showing UTC; trade narratives showed a pre-fill estimate as the result; costs were not shown net; two invalid shadow records (a duplicate of a real trade and one inside a cooldown) were excluded from the tally; shadows gained a cooldown guard"
+   },
+   {
+    "at": "13:18:05 ET",
+    "what": "Concurrency lock",
+    "why": "two engine runs could process the same cycle, which created duplicate shadow records and could have placed a duplicate real order"
+   },
+   {
+    "at": "13:21:40 ET",
+    "what": "Partial-fill execution fix",
+    "why": "an exit now cancels a working order and sells the quantity actually held; a partial buy never stays working and its levels anchor on the average fill; 15:50 cancels every pending order before closing"
+   },
+   {
+    "at": "13:22:47 ET",
+    "what": "Portal change list",
+    "why": "one payload field read from state.json so the page can show what changed during the session; reporting only"
+   },
+   {
+    "at": "13:29:40 ET",
+    "what": "One hash chain for all logs (engine core)",
+    "why": "each file had its own chain, so the published head was only the decisions chain and rejection and fill records could be edited without moving it; now every append to every file advances one head, published with its record count and a verified flag"
+   },
+   {
+    "at": "13:29:45 ET",
+    "what": "Chain block in the payload",
+    "why": "reporting only: publishes the head, the record count in the chain and a verified flag so the page and the backup emails show the same head"
+   },
+   {
+    "at": "13:34:00 ET",
+    "what": "Exit quote validity",
+    "why": "his rule: an exit is taken at the first valid bid. A bid whose spread is outside the 0.30% cap is now refused, the levels are compared with the last trade instead, and the refused quote is logged with bid, ask and spread"
+   },
+   {
+    "at": "13:34:05 ET",
+    "what": "AVGO removed from the no-re-entry list",
+    "why": "it exited on an invalid quote rather than a stop, so the no-re-entry-after-stop rule no longer applies to it. This is a state change that affects trading: AVGO is eligible for entry again, subject to the 30-minute cooldown from its 13:28 exit"
+   }
+  ],
+  "deviations": [
+   {
+    "title": "Five-minute decision clock.",
+    "body": "The seven conditions are measured on one-minute candles, but the engine looks every five minutes, so four of every five closed candles are never scored. Measured today across 120 equity records: median spacing 3 minutes 51 seconds in session, six gaps longer than seven minutes, the worst in-session gap 10 minutes 7 seconds (15:20:07 to 15:30:14, a cycle no scheduled wake ran; it was run by hand at 15:30). The longest gap of the day is 48 minutes 21 seconds (08:36:48 to 09:25:09) and it is before the open, not a missed market cycle."
+   },
+   {
+    "title": "IEX feed.",
+    "body": "The free Alpaca plan blocks the consolidated SIP tape inside the last fifteen minutes, so quotes, bars and the volume baseline are all IEX. IEX is real-time but a thin slice of the tape: the volume condition is noisier than it would be on full SIP, and the 0.30% spread cap filters very little because IEX quotes its own book (median spread across these ten names is about 0.19%)."
+   },
+   {
+    "title": "Wake dependency.",
+    "body": "Each cycle is a scheduled wake, not a daemon. If a wake is delayed, the cycle is delayed; if a wake is dropped, that cycle does not happen. Observed today: wake delivery has run one to three minutes late, and one cycle was missed at 11:07. Nothing in the engine can catch up a missed cycle."
+   },
+   {
+    "title": "Costs are shown net, but equity is not reduced by them.",
+    "body": "Commission ($4.63 at $0.005 a share) and modelled slippage ($31.92 at 0.02% of each execution's notional) are written on every fill and, since 13:08 ET, netted into the realised figure shown on the page: $263.11 gross becomes $226.56 net. The equity number itself is the paper account's own equity, which does not deduct those modelled costs. The net figure is the honest one."
+   },
+   {
+    "title": "The false-stop mechanism, and what was done about it.",
+    "body": "Twice today a thin IEX bid below the stop fired an exit while the stock was trading well above it: META at 11:43 on a bid of 680.00 with the last trade at 682.51, filling at 682.13 for a 64.67 loss, and AVGO at 13:28 on a bid of 342.57 with the last trade around 350.70, filling at 351.80 for a 67.17 gain. Both are recorded as stop-outs by the engine's own wording. Since 13:34 the exit check validates the quote first, so a bid outside the 0.30% spread cap can no longer fire a level; the refused quote is written to quotes.jsonl. AVGO's record carries the annotation that it was an invalid-quote exit and not a stop-out, and it has been removed from the no-re-entry list."
+   },
+   {
+    "title": "Exits fill at the next valid bid, not at the level.",
+    "body": "The stop and the target are levels; the fill is whatever the first valid bid is at the next check. META's stop level was 680.44 and it filled at 682.13 (better); NFLX's target was 60.94 and it filled at 61.04 (better). On another day the same mechanism fills worse."
+   },
+   {
+    "title": "Stop and target are anchored on the ask paid, not the signal close.",
+    "body": "The signal is scored on the candle close; the stop and target are computed from the ask at the moment of the order. The two differ by the drift between the candle and the fill, which the log records for every trade."
+   },
+   {
+    "title": "Volume baseline is the average of the last 20 sessions available, not a fixed calendar set.",
+    "body": "It is built from a 45-day window of IEX one-minute bars, keeping the most recent 20 days that have that minute. If IEX history has gaps, fewer sessions contribute to that minute."
+   },
+   {
+    "title": "Partial fills are now handled, since 13:21:40 ET.",
+    "body": "It happened live at 13:18 today: the AVGO buy for 57 shares came back partially filled at 3 shares and stayed working, which left the filled shares with no stop because the exit check skips symbols with a working order. The fix, which is an execution fix and not a trading rule: an exit on such a symbol cancels the working order, waits for the broker's confirmation, re-reads the position and sells what is actually held; a buy still incomplete at the next cycle has its remainder cancelled and is settled on the filled quantity with the levels recomputed from the average fill; and at 15:50 every pending order is cancelled and confirmed before anything is closed."
+   },
+   {
+    "title": "The chain covered only part of the log until 13:29:40 ET.",
+    "body": "Each file carried its own chain, so the head published on the page was the decisions chain alone: it did not move while rejection records grew from 505 to 541 between 12:47 and 13:08, and it stayed at 8984330c across cycles 71 to 75 while rejections grew from 567 to 599. From 13:29:40 every append to every file advances one head, which is now published with its record count and a verified flag. The unprotected window runs from the open to 13:29:40 and holds 750 records: 7 decisions, 608 rejections, 8 fills, 10 shadow, 34 system and 83 equity. Those earlier records are still individually verifiable against their own file's chain, and the transition record names each file's head at the moment of the change."
+   },
+   {
+    "title": "Both remaining shadow trades are reconstructed, so the shadow figure is a reconstruction, not a live observation.",
+    "body": "The shadow feature was added after the open, so the two that remain in the tally were rebuilt from the rejection log and IEX quote history and are marked as reconstructed on the portal and in the shadow CSV. The -467.99 and the 467.99 cap effect are therefore a reconstruction from the same data, not something the engine watched happen. Only one shadow was ever observed live (NFLX, 11:35) and it was excluded because it fell inside a cooldown the real account was under."
+   },
+   {
+    "title": "15:50 flat depends on a cycle actually running at 15:50 or 15:55.",
+    "body": "The cycle schedule is every five minutes in hours 10 to 15, so its fires are 15:45, 15:50 and 15:55 and its last fire is 15:55. The 15:50 cycle is the one that flattens; 15:55 is the backstop. The 16:00 and 16:05 cycles cannot flatten anything, because the flatten condition requires the market to be open."
+   },
+   {
+    "title": "The stale docstring.",
+    "body": "The comment block above <span class=\"mono\">compute_signal</span> still says the volume baseline is the median of the previous 20 one-minute bars and the spread cap is 0.05%. The code does neither: it uses the same-minute 20-session average and 0.30%. The code is what runs; the comment is out of date and is noted here rather than quietly edited."
+   },
+   {
+    "title": "The target.",
+    "body": "+10% in one session, long only, without leverage, is not reachable under these rules: a net winner adds about 0.26% to the account, so the target needs roughly 38 of them, and the session allows 8 to 14 round trips."
+   }
+  ],
+  "approvals": [
+   {
+    "name": "VWAP trend exit (rule 20)",
+    "what": "Sells a position when the last trade falls below the session VWAP, before the stop is reached.",
+    "effect": "A position then exits only at its stop, its target, or 15:50. It has not fired today, so removing it changes nothing that happened, but it would have exited failed breakouts earlier in other sessions."
+   },
+   {
+    "name": "30-minute cooldown after any real exit (rule 23)",
+    "what": "A stock that just exited cannot be entered again for 30 minutes, whatever the reason for the exit.",
+    "effect": "Immediate re-entry after a target or a VWAP exit becomes possible. The no-re-entry-after-a-stop rule is his and stays either way. It blocked one entry today (NFLX at 11:30:47)."
+   },
+   {
+    "name": "The ask must also sit above the opening-range high (inside rule 7)",
+    "what": "Condition 1 needs the last candle to close above the range high AND the current ask to still be above it.",
+    "effect": "A candle close above the range would be enough even if the price had already slipped back below it, so entries would fill slightly worse and more often."
+   },
+   {
+    "name": "Stop and target anchored on the decision ask, not the fill (rule 34)",
+    "what": "Levels are computed from the ask before the order, not from the price actually paid.",
+    "effect": "Anchoring on the fill puts the stop and target exactly 0.65% and 1.30% from the entry. Today that would have moved MSFT's stop from 438.66 to 438.32 and its target from 447.27 to 446.94. He has already decided the partial-fill case: the average fill is used there."
+   },
+   {
+    "name": "Cash guard at 98% of available cash (rule 33)",
+    "what": "Caps the notional at 98% of cash so a slightly higher fill cannot overdraw the account.",
+    "effect": "Sizing would be the minimum of 20% of equity and 40% of equity only. With 40% deployed the cash guard never binds, so removing it changes nothing unless the account is nearly fully invested."
+   },
+   {
+    "name": "Market orders with day time in force (rules 21 and 36)",
+    "what": "Entries and exits are market orders, day TIF, extended hours off.",
+    "effect": "A limit at the ask or the bid would sometimes not fill at all, and a GTC order would survive the session. This is what makes a fill certain at the cost of price certainty."
+   },
+   {
+    "name": "Working orders and exits (rule 16)",
+    "what": "A pending sell still makes the exit skip the symbol, so the engine cannot sell twice. A pending buy no longer skips: since 13:21:40 the exit cancels it, waits for confirmation and sells the quantity actually held.",
+    "effect": "Reverting to the old blind skip would leave the filled part of a partially filled buy with no stop, and would skip it at the flat time as well - the AVGO case at 13:18 today."
+   },
+   {
+    "name": "Only completed candles, at least 60 seconds old (rule 5)",
+    "what": "The engine never reads a forming candle.",
+    "effect": "A forming candle would make signals flicker and would not be reproducible from the log afterwards."
+   },
+   {
+    "name": "A halt persists for the rest of the session (rule 4)",
+    "what": "Once the daily stop is hit, the flag stays set and blocks every entry until the next session.",
+    "effect": "Without it the engine could re-enter the moment equity ticked back above 98,000."
+   },
+   {
+    "name": "The ten-name universe (config)",
+    "what": "NVDA, TSLA, AAPL, MSFT, AMZN, META, GOOGL, AVGO, AMD, NFLX.",
+    "effect": "A different list changes every signal the engine can ever see. His specification named the rules, not the tickers."
+   },
+   {
+    "name": "The five-minute decision clock",
+    "what": "One cycle every five minutes, so four of every five closed candles are never scored.",
+    "effect": "A one-minute clock, or a stream, would score every candle and remove the blind spot. It is the largest single difference between this engine and the strategy as written."
+   },
+   {
+    "name": "The IEX data feed",
+    "what": "Quotes, bars and the volume baseline all come from IEX.",
+    "effect": "Nothing to remove: the free plan blocks SIP inside the last fifteen minutes. SIP is a purchase, not a code change."
+   }
+  ],
+  "sections": [
+   {
+    "key": "A",
+    "title": "A. Startup and reconciliation (runs before anything else each cycle)"
+   },
+   {
+    "key": "B",
+    "title": "B. Risk path (the first gate every cycle)"
+   },
+   {
+    "key": "C",
+    "title": "C. Signal path: the seven entry conditions, in the order the code evaluates them"
+   },
+   {
+    "key": "D",
+    "title": "D. Exit path (evaluated before any new entry, every cycle)"
+   },
+   {
+    "key": "E",
+    "title": "E. Shadow path (measurement only, never touches the account)"
+   },
+   {
+    "key": "F",
+    "title": "F. Entry path (only after exits, and only inside the entry window)"
+   },
+   {
+    "key": "G",
+    "title": "G. Costs and log integrity"
+   }
+  ]
+ }
+}

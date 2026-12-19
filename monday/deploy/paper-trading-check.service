@@ -1,0 +1,26 @@
+# /etc/systemd/system/paper-trading-check.service
+[Unit]
+Description=The paper-account check, before the 09:39 entry window
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=papertrade
+Group=papertrade
+WorkingDirectory=/opt/paper-trading
+Environment=PYTHONUNBUFFERED=1
+Environment=PT_HOME=/var/lib/paper-trading/current
+Environment=TZ=America/New_York
+ExecStartPre=+/usr/local/bin/pt-stage-creds
+# SPEC v11 §7.15: a failed try is tried again 60 s after it ends, until one passes or 15:30 ET (or the
+# session's own last entry minute, if earlier). Each try is a line in $PT_HOME/paper_check_tries_<date>.jsonl.
+# TimeoutStartSec covers every try: 09:30:30 to 15:30 is six hours, so seven leaves room.
+ExecStart=/opt/paper-trading/.venv/bin/python /opt/paper-trading/tools/paper_account_check.py entry-flatten --symbol AAPL --qty 1 --wait 90 --creds /var/lib/paper-trading/current/creds_a.json --retry-until 15:30 --retry-every 60
+TimeoutStartSec=7h
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/opt/paper-trading /var/lib/paper-trading /var/log/paper-trading
