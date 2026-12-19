@@ -8,7 +8,7 @@ to 11 December 2026, with the last 251 sessions sealed as a holdout until the ru
 **Result: no book supports live trading.** Every book (V0 to V7) and both accounts (A and B) lost
 money over the five years, in development and in the holdout, and none beat buying and holding QQQ.
 The losses come before slippage, so they are not a cost problem: the entry has no edge. Compounding
-makes the loss larger. The full study is `docs/study/v06_2026-12-18_five_year_replay_study.pdf`, its
+makes the loss larger. The full study is `docs/study/v07_2026-12-18_Sharia-compliant_US_stocks_five_year_auto_trade_study.pdf`, its
 independent recomputation is in `docs/study/verification/`, and the final rules are
 `docs/specs/SPEC-v17-2026-12-18.md`.
 
@@ -34,7 +34,7 @@ waits for the broker to free the shares before it sells, and the backstop sells 
 under the engine's lock (§7.16), after 23 CMI were held overnight in account B on 17 December; a
 `HALT_ENTRIES` file stops new entries without stopping the engine (§7.17). V7 failed its own test and does
 not go live (§11.15); a VIX regime filter was tested on the development window and not adopted (§11.16).
-The checked study is published as `docs/study/v06_2026-12-18_five_year_replay_study.pdf`
+The checked study is published as `docs/study/v07_2026-12-18_Sharia-compliant_US_stocks_five_year_auto_trade_study.pdf`
 (`docs/specs/SPEC-v17-2026-12-18.md`).
 
 **Revision of 18 December 2026 (SPEC v16):** V7, a shadow of V4 that waits for the price to come back to

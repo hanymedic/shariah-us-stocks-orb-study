@@ -1,6 +1,13 @@
 # The five-year replay study
 
-**The current version is `v06_2026-12-18_five_year_replay_study.pdf`** (28 pages): `v05_2026-12-18_five_year_replay_study.pdf`
+**The current version is `v07_2026-12-18_Sharia-compliant_US_stocks_five_year_auto_trade_study.pdf`** (31 pages): the v06 study rewritten as a
+stand-alone research report, with an abstract, an introduction (motivation, research question and scope), an
+executive summary, every method in full, a limitations section and conclusions. Every figure is the one v06
+verified; no number changed. The verdict is unchanged: do not go live, and do not compound.
+
+The earlier versions below are kept for the record.
+
+`v06_2026-12-18_five_year_replay_study.pdf` (28 pages): `v05_2026-12-18_five_year_replay_study.pdf`
 (25 pages, the independent recomputation with V7, the retest entry, beside every book) with one section added,
 section 13, a VIX regime filter tested on the development window only and not adopted (SPEC v17 §11.16).
 Nothing outside section 13 differs from v05. The verdict is unchanged: do not go live, and do not compound.
